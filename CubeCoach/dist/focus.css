@@ -1,0 +1,285 @@
+/* Display-first mobile UI. Each drawing occupies the remaining viewport, not
+   an intrinsic SVG or card height. Only essential controls remain on screen. */
+:root{--app-bg:#f5f7f3}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+.top{height:44px;padding:0 12px}.brand{font-size:21px;letter-spacing:-1.1px}.logo{grid-template-columns:repeat(2,8px);gap:2px}.logo i{width:8px;height:8px}
+.header-xp{padding:5px 10px;font-size:12px}.xp-star{font-size:14px}
+main{padding:7px 9px 7px}
+#capture,#coach,.screen-panel{gap:6px}
+.screen-kicker{display:none!important}
+.tabbar{padding:3px 12px calc(3px + env(safe-area-inset-bottom,0px));gap:5px}
+.tabbar button{min-height:44px;gap:2px;font-size:11px}.tabbar button svg{width:22px;height:22px}
+.info-btn{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid #d5e0d7;background:#fff;border-radius:11px;color:var(--accent);font-weight:850;font-size:18px}
+.detail-dialog{max-width:min(410px,calc(100% - 26px));max-height:85dvh;border:1px solid #d5e0d7;border-radius:18px;padding:15px;color:var(--ink);background:white;box-shadow:0 14px 60px #102e2240;overflow:auto}
+.detail-dialog::backdrop{background:#102e2260}.detail-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.detail-head h2{font-size:19px}.detail-dialog p{font-size:15px;line-height:1.45;margin:12px 0}
+.capture-toolbar{display:flex;align-items:center;gap:5px;flex:none;min-width:0}
+.capture-toolbar #captureTitle{display:none}
+.capture-toolbar .capture-tabs{flex:1;min-width:0}
+.capture-toolbar .segmented button{min-height:35px;font-size:13px;padding:4px 3px}
+.capture-toolbar #scanPill{align-self:center;margin:0;font-size:12px;padding:5px 7px;background:#e4efe5;color:#17694e}
+.proof-capture .capture-toolbar #captureTitle{display:block;flex:1;font-size:19px}
+.scanner,.editor{border:0;box-shadow:none;background:transparent;padding:0;gap:5px}
+.editor-top{display:none!important}
+.editor-controls{flex:none}
+.editor .palette{margin:0;gap:4px}
+.editor .swatch{min-height:47px;font-size:11px;padding:3px 1px;gap:2px;border-radius:10px;background:white}
+.editor .swatch i{width:29px;height:26px}
+.edit-views{flex:1;min-height:0;margin:0}
+.iso-edit{position:relative;flex:1;min-height:0;min-width:0;padding:4px 0 0;background:#fff;border:1px solid #dbe5dc;border-radius:14px;gap:0;overflow:hidden}
+.iso-head{width:100%;padding:0 7px;gap:5px;flex:none;min-height:25px;align-items:center}
+.iso-caption{padding:0;margin:0;font-size:12px;line-height:1.2;font-weight:700;text-align:left;min-width:0}
+.mini-count{white-space:nowrap;font-size:12px;color:var(--accent);background:#eff5ee;padding:3px 5px;border-radius:7px;font-weight:750}
+.editable-cube{position:relative;width:100%;flex:1 1 0;min-height:0;overflow:hidden}
+.editable-cube svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;display:block;margin:0}
+.pose-instruction{border:0;border-radius:8px;gap:4px;padding:2px 6px;min-height:25px;background:#e8f1e8}
+.pose-instruction p{font-size:12px;line-height:1.2}.pose-symbol{font-size:17px}
+.editor .actions.split{flex:none;min-height:24px;padding:0 5px}
+.editor .actions.split .linkbtn{font-size:12px;min-height:24px}.editor #inputProgress{display:none}
+.capture-footer{gap:5px}
+#captureMessage{font-size:12px;padding:5px 8px;line-height:1.25}
+#captureMessage:empty{display:none}
+.capture-bottom .btn{min-height:43px;padding:8px 10px;font-size:15px}
+.three-upload{background:#fff;border:1px solid #dbe5dc;gap:5px;padding:6px 6px 9px;border-radius:14px;overflow:hidden}
+.three-upload #example,.proof-capture #photoEmpty #example{position:relative;flex:1 1 0;width:100%;max-width:none;max-height:none;min-height:0;margin:0}
+.three-upload #example svg{position:absolute;inset:0;width:100%;height:100%;max-height:none;display:block}
+.three-upload strong{font-size:16px;flex:none}
+.three-upload p{font-size:13px;line-height:1.25;margin:0;flex:none}
+.three-upload .actions{flex:none;gap:7px}
+.three-upload .actions .btn{flex:1;min-height:43px;font-size:14px}
+#photoManualHint,#tapInstruction{display:none}
+#requestPose,.proof-capture #requestPose{padding:5px 7px;margin:0;line-height:1.2;font-size:12px}
+#requestPose>strong{display:none}
+#requestPose .hold-colors,.proof-capture #requestPose .hold-colors{margin:0}
+#photoBox{gap:5px}
+.photo-toolbar{min-height:26px;font-size:13px}
+#markerGuide{padding:3px 6px;font-size:12px}.markerGuide svg,#markerGuide svg{width:53px;height:49px}
+#canvas{height:0;flex:1 1 0;min-height:70px;width:100%;max-height:none}
+.photo-actions .btn{min-height:38px;font-size:12px}
+.proof-capture #proofBack{min-height:38px}
+/* Learning: one large selectable view instead of three tiny graphics. */
+#coach .section-head{display:flex;align-items:center;gap:6px}
+#coach #phaseTitle{font-size:18px;line-height:1.1;margin:0;letter-spacing:-.3px}
+#coach #phaseText{display:none}
+#coachInfo{width:32px;height:32px}
+#coach .stage-progress{gap:3px}
+#coach .stage-item i{height:4px}
+#earnedBanner{padding:4px 8px;font-size:12px;line-height:1.2}
+#turnLayout{gap:5px}.lesson-tabs button{font-size:13px;min-height:34px}
+.lesson-content{gap:5px}
+#lessonCard{border:1px solid #d4e6d6;padding:6px 8px;gap:3px;margin:0;background:#eaf4ea;border-radius:12px}
+#lessonTag,#pieceColors,#lessonInstruction{display:none}
+#lessonCard .lesson-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#lessonTitle{font-size:15px;line-height:1.15;letter-spacing:-.3px;margin:0;flex:1}
+.reward{font-size:11px;padding:4px 6px;white-space:nowrap}
+.lesson-route{margin:3px 0 4px;padding:4px 7px;gap:3px}
+.lesson-route strong{font-size:12px;line-height:1.18}
+.lesson-route span{font-size:9px}
+.schema-preview{min-height:30px;padding:3px 6px;gap:3px}
+.schema-label{font-size:11px}.schema-chip{font-size:11px;padding:3px 4px}
+#turnLayout .cube-card{order:1;flex:1 1 0;min-height:0;padding:4px 5px;gap:4px;box-shadow:none;border:1px solid #dbe5dc;border-radius:13px}
+body[data-lesson="turn"] #turnLayout .cube-card{flex:1 1 0}
+.cube-card>.cardtop{display:none}
+.cube-view-switch{flex:none;width:100%;border-radius:9px;padding:2px}
+.cube-view-switch button{min-height:31px;font-size:12px}
+.coach-iso-pair{display:flex;flex-direction:column;flex:1 1 0;min-height:0;gap:0;width:100%}
+.coach-iso-pair>[data-iso-panel]{display:none;flex:1 1 0;min-height:0;width:100%;padding:0;background:transparent;border:0;border-radius:0}
+body[data-iso="front"] .coach-iso-pair>[data-iso-panel="front"],body[data-iso="rear"] .coach-iso-pair>[data-iso-panel="rear"],body[data-iso="direct"] .coach-iso-pair>[data-iso-panel="direct"]{display:flex}
+.coach-iso-pair .cube-display{flex:1 1 0;position:relative;width:100%;height:auto;min-height:0;max-width:none;margin:0;overflow:hidden}
+.coach-iso-pair .cube-display svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;display:block}
+#poseColors{gap:3px;justify-content:center;flex:none}
+.hold-colors span{font-size:11px;padding:3px 5px;gap:3px}
+.hold-colors i{width:12px;height:12px}
+#findArea{flex:none;display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0;padding:0 4px}
+#findArea p{margin:0;font-size:12px;line-height:1.2;flex:1}
+#findArea .btn{min-height:32px;font-size:12px;padding:4px 9px}
+body:not([data-lesson="task"]) #findArea{display:none!important}
+#turnLayout .move-card{order:0;flex:none;gap:0;padding:6px 8px;border:1px solid #dbe5dc;border-radius:11px;box-shadow:none}
+.move-card .cardtop,.move-card .direct-view{display:none}
+.move-heading{gap:7px}
+.move-card .move-heading>span{width:41px;height:41px;min-width:41px;font-size:20px}
+.move-heading h3{font-size:15px;line-height:1.15}.move-heading p{font-size:12px;line-height:1.2}
+.playback{margin:0;padding:4px;gap:3px;border-radius:8px;background:#f1f5f1}
+.playback-row .btn{min-height:32px;font-size:12px;padding:4px 6px}
+.playback-nav{margin-top:3px}
+.playback-nav .btn{min-height:27px;font-size:11px}
+.playback-track{height:3px}
+#alignPreview{min-height:18px;padding:1px 5px}
+.lesson-footer{gap:3px}
+.step-controls .btn.large{min-height:41px;font-size:14px}
+.lesson-links .btn,.lesson-links .video-jump{min-height:21px;font-size:11px}
+.goal-panel,.seq-panel{gap:6px;padding:7px;min-height:0}
+.goal-panel h3{display:none}
+.goal-panel #goalCube{position:relative;flex:1 1 0;min-height:0;width:100%;max-width:none;padding-bottom:24px;margin:0}
+.goal-panel #goalCube svg{position:absolute;inset:0 0 auto;width:100%;height:calc(100% - 24px);max-width:none;max-height:none}
+.goal-panel #goalCube p{position:absolute;left:2px;right:2px;bottom:2px;font-size:12px}
+.goal-panel .lesson-goal{padding:6px 8px;font-size:14px;margin:0;line-height:1.25}
+.goal-panel #poseHint,.goal-panel #knowledge{display:none}
+.seq-panel .seq-head h3{font-size:15px}
+.seq-panel #mobileBlockText{display:none}
+.move-grid{gap:6px}
+.move-tile strong{font-size:24px}
+.move-tile span{font-size:12px}.move-tile small{font-size:10px}
+.seq-legend{font-size:12px}
+#scanRequest,#finished{padding:7px;gap:5px;margin:0}
+#scanRequest{flex-direction:column-reverse}
+#scanRequest h2{font-size:16px;margin:0}
+#scanRequest #nextCube,#finished #solvedCube,.hub-art{position:relative;flex:1 1 0;width:100%;max-width:none;min-height:0}
+#scanRequest #nextCube svg,#finished #solvedCube svg,.hub-art svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0}
+#scanRequest .muted{display:none}#scanRequest p{margin:3px 0;font-size:12px}
+#finished h2{font-size:18px}
+#cubeHub h2,#learningEmpty h2,#profile h2{font-size:19px;line-height:1.15;margin:1px 0}
+#cubeHub .btn.large,#learningEmpty .btn.large{min-height:43px}
+.profile-help{font-size:12px}
+.mode-switch{padding:9px}.mode-switch p{font-size:12px}
+@media(min-height:800px){
+ .top{height:48px}.tabbar button{min-height:47px}
+ .editor .swatch{min-height:51px}.editor .swatch i{height:30px;width:33px}
+ .capture-toolbar .segmented button,.lesson-tabs button{min-height:37px}
+ .capture-bottom .btn,.step-controls .btn.large{min-height:46px}
+ #lessonTitle{font-size:17px}.lesson-route strong{font-size:13px}
+ .info-btn{width:38px;height:38px}
+}
+@media(max-width:375px){
+ .capture-toolbar .segmented button{font-size:11px}.capture-toolbar #scanPill{padding:4px;font-size:11px}.capture-toolbar .info-btn{width:31px}
+ .editor .swatch{font-size:10px}.editor .swatch i{width:25px;height:24px}.iso-caption{font-size:11px}
+ .schema-chip{font-size:10px;padding:2px 3px}.schema-label{font-size:10px}.hold-colors span{font-size:10px}
+}
+@media(max-height:650px){
+ .top{height:40px}.tabbar button{min-height:39px}
+ main{padding:5px 7px}#capture,#coach,.screen-panel{gap:4px}
+ .capture-toolbar .segmented button,.lesson-tabs button{min-height:30px}.info-btn{width:32px;height:32px}
+ .editor .swatch{min-height:42px}.editor .swatch i{height:23px;width:25px}
+ .lesson-route strong{font-size:11px}.lesson-route{padding:3px 5px}.schema-preview{min-height:27px}
+ .playback-row .btn{min-height:29px}.playback-nav .btn{min-height:25px}
+ .step-controls .btn.large{min-height:38px}
+}
+.playback-nav #preview{font-size:12px;padding:4px 8px;min-height:28px;background:#fff;border:1px solid #d5e0d7;border-radius:7px;white-space:nowrap}
+.playback-nav #playPrev,.playback-nav #playNext{min-width:40px;font-size:19px;padding:0 6px}
+body[data-lesson-active="no"] #coach .section-head{display:none}
+/* Override legacy ID-constrained thumbnail widths, including direct rotation. */
+#turnLayout #moveGraphic{width:100%;height:auto;max-width:none;min-height:0;margin:0;flex:1 1 0}
+.capture-bottom .manual-jump{min-height:32px;font-size:13px;padding:5px 8px}
+
+/* Protected drawing area: normal screens still fill the available viewport,
+   but errors or long content may extend the inner scroll area rather than
+   compress the front/rear view. The header and bottom navigation stay fixed. */
+:root{--cube-floor:min(388px,calc(100vw - 32px));--photo-floor:min(340px,calc(100vw - 32px))}
+main{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#b4c9ba transparent}
+#capture,#coach,.screen-panel{flex:1 0 auto;min-height:0}
+#capture .scan-layout,#capture .scanner,#capture .editor,#capture .edit-views,#capture .iso-edit{flex:1 0 auto}
+#capture .editable-cube{flex:1 0 auto;min-height:var(--cube-floor)}
+#capture .three-upload,#capture .three-upload #example,#capture #photoBox{flex:1 0 auto}
+#capture .three-upload #example{min-height:var(--cube-floor)}
+#capture #canvas{flex:1 0 auto;height:0;min-height:var(--photo-floor)}
+#turnLayout,.lesson-content{flex:1 0 auto}
+#turnLayout .cube-card,body[data-lesson="turn"] #turnLayout .cube-card,.coach-iso-pair,.coach-iso-pair>[data-iso-panel],.coach-iso-pair .cube-display{flex:1 0 auto}
+.coach-iso-pair .cube-display,#turnLayout #moveGraphic{min-height:var(--cube-floor)}
+#turnLayout #moveGraphic{flex:1 0 auto}
+.goal-panel,.seq-panel,#scanRequest,#finished{flex:1 0 auto}
+.goal-panel #goalCube{flex:1 0 auto;min-height:calc(var(--cube-floor) + 24px)}
+#scanRequest #nextCube,#finished #solvedCube,.hub-art{flex:1 0 auto;min-height:var(--cube-floor)}
+.move-grid{flex:1 0 auto;grid-template-rows:repeat(4,minmax(62px,1fr))}
+.profile-menu{flex:1 0 auto}
+/* Message controls are independent of the status text and its recovery
+   actions, so closing never clears a cube or bypasses a validation error. */
+.dismissible-notice{display:flex;align-items:flex-start;gap:6px;flex:none;border:1px solid #dce7df;border-radius:10px;padding:4px;background:#edf3ed}
+.dismissible-notice:has(.notice.error){background:#fff0eb;border-color:#e7bdb1}
+.dismissible-notice:has(.notice.success){background:#e5f4e5;border-color:#cae3ce}
+.dismissible-notice #captureMessage,.dismissible-notice #earnedBanner{flex:1;min-width:0;background:transparent;border:0;margin:0;padding:5px 5px 5px 7px;line-height:1.35;font-size:13px;border-radius:0;overflow-wrap:anywhere}
+.dismissible-notice #captureMessage button{white-space:normal;max-width:100%;height:auto}
+.dismiss-notice{display:grid;place-items:center;flex:none;min-width:40px;height:40px;padding:0;border:1px solid #d0ddd3;border-radius:10px;background:#fff;color:#365b47;font-size:24px;line-height:1;font-weight:700;cursor:pointer}
+.dismissible-notice:has(.notice.error) .dismiss-notice{color:#932f22;border-color:#e7bdb1}
+.dismiss-notice:active{background:#e4efe5}
+.pin-error-row{display:flex;align-items:center;gap:7px}.pin-error-row .pin-error{flex:1;margin:0;min-height:0}.pin-error-row .pin-error:empty+.dismiss-notice{display:none}
+.dismiss-notice{min-width:44px;height:44px}
+
+/* Proof review preserves the original photograph and presents the large,
+   independently editable actual-colour cube, never the predicted goal. */
+.proof-capture .capture-bottom{flex-wrap:wrap}
+.proof-capture .capture-bottom>.proof-edit,.proof-capture .capture-bottom>.proof-confirm,.proof-capture .capture-bottom>.proof-back{flex:1 0 100%;min-height:44px}
+.proof-capture .proof-other{display:flex;gap:6px;flex:1 0 100%}
+.proof-capture .proof-other .btn{flex:1;min-width:0;font-size:13px}
+.proof-review-hint{margin:0 0 5px;font-size:13px;color:#365b47;font-weight:600;line-height:1.3}
+body[data-review="yes"] #capture .editable-cube{min-height:var(--cube-floor)}
+body[data-review="yes"] #capture .editor .actions.split{font-size:12px}
+body[data-review="yes"] .capture-toolbar #scanPill{background:#e5f3e7;color:#17694e}
+body[data-review="yes"] .capture-toolbar #captureTitle{font-size:19px}
+
+/* Each photo is paired with its own editable view. */
+.scanner .photo-sides{gap:4px;padding:3px;background:#e6ede7}
+.scanner .photo-sides button{min-height:38px;font-size:14px}
+.scanner .photo-sides button.active{background:#17694e;color:white}
+#capture .editor .actions.split .linkbtn{font-size:14px;min-height:38px;padding:4px 7px}
+#capture .editor .actions.split #clearColors{color:#60746a;font-size:13px;font-weight:600}
+#capture .editor .other-photo{background:#e5f1e8;border-radius:10px}
+#capture .editable-cube polygon[data-idx]{touch-action:manipulation}
+#capture .manual-jump{min-height:42px;font-size:14px}
+#capture #requestPose .hold-colors{flex-wrap:wrap}
+
+/* The active field and conflicting centres remain legible without motion. */
+.field-guide{display:flex;align-items:center;gap:6px;min-height:44px;background:#e6f1e8;border-radius:11px;padding:4px 7px 4px 10px;margin-bottom:5px;color:#164e3c}
+.guide-text{font-size:14px;line-height:1.28;font-weight:650;flex:1}
+.field-guide .guide-mode{flex:none;padding:6px 9px;border-radius:8px;min-height:36px;font-size:13px;background:white}
+.field-guide.warning,.photo-alert{background:#ffede5;border:1px solid #e6ae99;color:#852e19}
+.photo-alert{border-radius:11px;font-size:14px;font-weight:650;line-height:1.3;text-align:left;padding:9px 10px;min-height:44px}
+#capture .editable-cube polygon.center-conflict{stroke:#d92d20;stroke-width:3.3;animation:conflict-ring 1.25s ease-in-out infinite}
+#capture .editable-cube polygon.next-field{stroke:#08382f;stroke-width:3;animation:focus-ring 1.45s ease-in-out infinite}
+#capture .segmented button.center-error,#capture #scanPill.invalid{background:#ffe5d9;color:#872c1a}
+#capture .segmented button.center-error.active{box-shadow:inset 0 0 0 2px #bf4a31}
+#capture .editor .swatch{min-height:48px}
+@keyframes conflict-ring{50%{stroke:#ffedab;stroke-width:5}}
+@keyframes focus-ring{50%{stroke:#fff;stroke-width:4.5}}
+@media(prefers-reduced-motion:reduce){#capture .editable-cube polygon.center-conflict,#capture .editable-cube polygon.next-field{animation:none}}
+@keyframes alert-ring{50%{box-shadow:inset 0 0 0 2px #bc4329}}
+@media(prefers-reduced-motion:no-preference){.photo-alert{animation:alert-ring 1.4s ease-in-out infinite}}
+
+/* Picture-led lessons */
+#lessonCard{position:relative;padding:6px;gap:0}
+#lessonCard .lesson-top{position:absolute;bottom:13px;right:13px;pointer-events:none}
+#lessonCard #lessonTitle{display:none}
+#lessonCard .lesson-route{display:grid;grid-template-columns:clamp(44px,13vw,60px) 1fr clamp(54px,16vw,70px);gap:8px;align-items:center;margin:0 0 5px;padding:4px 5px;border:0;background:transparent}
+#lessonRoute .stone-example svg,#peekGoal svg{display:block;width:100%;height:auto}
+#lessonRoute .stone-copy strong{font-size:15px;line-height:1.21;letter-spacing:-.24px}
+#lessonCard #lessonRoute p{font-size:13px;color:#344e42;line-height:1.26;margin:2px 0 0;font-weight:500}
+#peekGoal{border:1px solid #c5dbca;border-radius:10px;padding:4px;background:white;font-size:12px;color:#17694e;font-weight:750}
+#peekGoal svg{height:56px;margin:0 auto 2px}
+#lessonSchema{display:flex;align-items:center;justify-content:flex-start;gap:9px;padding:7px 80px 7px 10px;background:#17694e;border:none;min-height:40px;color:#fff;font-size:14px}
+#lessonSchema span+span{font-size:12px;color:#d4f1df}
+#lessonCard .reward{display:flex;align-items:center;justify-content:center;height:26px;padding:3px 7px}
+#turnLayout .coach-iso-pair .cube-display,#turnLayout #moveGraphic{min-height:clamp(220px,calc(100dvh - 524px),370px)}
+body[data-lesson="task"] #turnLayout .cube-display{min-height:clamp(222px,calc(100dvh - 535px),370px)}
+#coach .coach-iso-pair svg [data-pick]{cursor:pointer;touch-action:manipulation}
+#turnLayout .move-card .move-heading h3{font-size:15px;line-height:1.2}
+#turnLayout .move-card .move-heading p{font-size:13px;line-height:1.28;margin-top:3px;color:#42574d}
+#turnLayout .move-heading #moveNotation{display:grid;place-items:center;min-width:47px;width:47px;height:47px;line-height:1;font-size:24px;border:1px solid #132a2522;letter-spacing:-.5px}
+#turnLayout .move-heading #moveNotation.half{font-size:17px}
+#turnLayout .playback-row button.btn,#turnLayout .playback-row select{min-height:37px;font-size:13px}
+#turnLayout #playPosition{font-size:13px;font-weight:700;min-width:96px;text-align:center;color:#204b39}
+#turnLayout .playback-nav button.btn{flex:1;min-width:43px;font-size:23px}
+#turnLayout #playReset{font-size:13px;white-space:nowrap}
+#turnLayout #alignPreview{font-size:12px;min-height:24px}
+#sequencePanel .move-grid{grid-template-rows:repeat(3,minmax(108px,1fr));gap:6px}
+#sequencePanel .move-tile{background:white;border-color:#cfddd4;position:relative;gap:3px;padding:5px 2px;border-radius:12px;overflow:hidden}
+#sequencePanel .move-tile.current{box-shadow:inset 0 0 0 2px #187252;background:#e8f5eb;color:#113e2c}
+#sequencePanel .move-tile small{font-size:12px;line-height:1.15;font-weight:650;color:#466255}
+#sequencePanel .move-tile strong{font-size:14px;line-height:1.1;white-space:nowrap}
+#sequencePanel .move-tile svg{display:block;width:100%;max-width:112px;min-height:56px;max-height:118px;height:0;flex:1 1 0}
+#sequencePanel .pager:has(#seqPrev:disabled):has(#seqNext:disabled){display:none}
+#sequencePanel .seq-legend{font-size:13px}
+.how-strip{display:grid;grid-template-columns:1fr 30px 1fr;align-items:center;text-align:center;gap:5px;background:#ebf5ed;color:#17694e;padding:10px 6px;border-radius:14px;margin-top:12px;font-size:13px;font-weight:750}
+.how-strip b{font-size:24px}
+.how-strip svg{display:block;height:118px;width:100%;margin-bottom:5px}
+.wide-preview svg{width:100%;max-height:340px}
+@media(max-width:375px){
+ #lessonCard .lesson-route{padding:3px 2px;gap:5px}
+ #lessonRoute .stone-copy strong{font-size:14px}
+ #lessonCard #lessonRoute p{font-size:12.5px}
+ #lessonSchema{font-size:13px;gap:5px;padding-left:7px}
+ #sequencePanel .move-tile small{font-size:11px}
+}
+#goalPanel .milestones{flex:none;padding:3px}
+#goalPanel .milestones button{min-height:37px;font-size:14px}
+#goalPanel #goalCube{min-height:clamp(236px,calc(100dvh - 452px),398px)}
+#turnLayout .move-card .move-heading{display:flex;align-items:center}
+#turnLayout #lessonRoute .stone-copy{display:block}
+#turnLayout .lesson-route .stone-copy strong{display:block}

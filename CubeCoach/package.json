@@ -1,0 +1,9 @@
+{
+  "name": "cube-coach",
+  "version": "15.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node start.cjs",
+    "test": "node tests/tutor.cjs && node tests/photo-sides.cjs && node tests/advanced.cjs && node tests/proof.cjs && node tests/vision.cjs"
+  }
+}

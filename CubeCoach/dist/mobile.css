@@ -1,0 +1,208 @@
+/* Portrait-first app shell, designed for 430–440pt iPhone widths. */
+:root{--ink:#172e29;--accent:#17694e;--accent-dark:#104d38;--muted:#60736d;--line:#dce7df;--bg:#edf2ed;--paper:#fff;--app-bg:#f5f7f3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;margin:0}
+body{background:#dce5df;display:flex;justify-content:center}
+.app-shell{width:100%;max-width:480px;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--app-bg);position:relative;overflow:hidden;box-shadow:0 12px 60px #102e2220}
+header{background:var(--app-bg);color:var(--ink);flex:none;padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid #e4ebe4}
+.top{height:56px;padding:0 17px;max-width:none}
+.brand{font-size:25px;letter-spacing:-1.6px;gap:8px;line-height:1}.brand span:not(.logo){color:var(--accent)}
+.logo{grid-template-columns:repeat(2,10px);gap:3px;margin-right:2px}.logo i{width:10px;height:10px;border-radius:3px}
+.header-xp{display:flex;align-items:center;gap:5px;border:1px solid #e3dcbf;background:#fff9e3;color:#845b12;border-radius:20px;padding:8px 12px;font-size:13px;font-weight:800}.xp-star{font-size:16px;color:#d7941c}
+main{width:100%;max-width:none;flex:1;min-height:0;margin:0;padding:12px 15px 10px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+main>.hero,main>.three-bar,main>.help,main>footer{display:none!important}
+#capture,#coach,.screen-panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px}
+body:not([data-screen="cube"]) #capture,body:not([data-screen="lesson"]) #coach{display:none!important}
+.screen-kicker{font-size:10px;letter-spacing:1.55px;font-weight:850;color:#648579}
+h2,.section-head h2{font-size:25px;letter-spacing:-.9px;line-height:1.08;margin:0}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;margin:0;gap:6px;flex:none}
+.section-head>div:first-child{min-width:0;flex:1}
+.section-head p,.screen-intro{font-size:13px;color:var(--muted);line-height:1.35;margin:5px 0 0}
+#captureTitle{font-size:23px}
+#scanPill{font-size:11px;padding:5px 8px;align-self:start;margin-top:3px}
+.segmented{display:flex;padding:3px;background:#e6ede7;border:1px solid #e0e8e2;border-radius:11px;gap:3px;flex:none}
+.segmented button{flex:1;min-width:0;min-height:34px;padding:5px 4px;border:0;border-radius:8px;color:#5a7167;background:transparent;font-size:12px;font-weight:750;white-space:nowrap}
+.segmented button.active{background:#fff;color:var(--accent);box-shadow:0 1px 5px #172e2914}
+.card{border:1px solid #dfe8df;box-shadow:0 2px 8px #18352b07;border-radius:16px;padding:12px;background:#fff}
+.btn{border-radius:11px;min-height:42px;padding:9px 12px;font-size:13px;font-weight:750}
+.btn.large{padding:10px 12px;margin:0;font-size:14px;min-height:46px}
+.linkbtn{font-size:12px;min-height:28px;text-decoration:none}
+.pill{font-size:11px;padding:5px 8px}
+.notice{font-size:12px;line-height:1.32;padding:8px 10px;margin:0}
+.scan-layout{display:flex;flex:1;min-height:0;gap:0;flex-direction:column}
+.scanner,.editor{display:flex;flex:1;min-height:0;flex-direction:column;gap:8px}
+body[data-capture="photo"] .editor,body:not([data-capture="photo"]) .scanner{display:none!important}
+.scanner{padding:9px}
+.three-upload{min-height:0!important;flex:1;gap:5px;padding:10px 10px;border-radius:12px;background:linear-gradient(180deg,#f8fbf8,#f1f7f1)}
+.three-upload #example{width:min(210px,25vh);margin:0 auto 4px;max-width:65%;flex-shrink:1;min-height:0}
+.three-upload #example svg{max-height:24vh;object-fit:contain}
+.three-upload strong{font-size:17px;letter-spacing:-.3px}.three-upload p{font-size:12.5px;line-height:1.4;margin:0 0 4px;max-width:290px}
+.three-upload .actions{width:100%;display:flex;justify-content:center;gap:7px}.three-upload .actions .btn{min-width:110px}
+.three-upload .hint{font-size:11px;margin:4px 0 0}
+#requestPose{margin:0;padding:6px 8px;font-size:11px}
+#requestPose .hold-colors{gap:3px;margin-top:3px}
+#photoBox{display:flex;flex-direction:column;flex:1;min-height:0;gap:7px}
+.photo-toolbar{font-size:12px;gap:4px;margin:0}
+#markerGuide{margin:0;padding:4px 8px;font-size:12px;line-height:1.25;gap:9px;flex:none}
+#markerGuide svg{width:63px;height:58px}
+#canvas{width:100%;height:0;flex:1;min-height:70px;max-height:none;object-fit:contain;border-radius:10px}
+.photo-actions{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:5px;margin:0}
+.photo-actions .btn{font-size:11px;min-height:36px;padding:6px 3px}
+#tapInstruction{font-size:11px;line-height:1.3;margin:0}
+.capture-footer{flex:none;display:flex;flex-direction:column;gap:7px}
+#captureMessage{margin:0}
+.capture-bottom{display:flex;gap:6px;align-items:center}.capture-bottom>*{flex:1;width:100%}
+body[data-capture="photo"] #analyze,body:not([data-capture="photo"]) .manual-jump,body:not([data-capture="photo"]) .photo-check{display:none!important}
+body[data-capture="photo"][data-has-photo="yes"] .photo-check{display:none!important}
+.editor{padding:10px 11px;gap:6px}
+.editor-top .cardtop{margin:0}.editor-top .small-label{font-size:10px}.editor-top h3{margin:0;font-size:16px}.editor-top>.muted{margin:3px 0 0;font-size:12px;line-height:1.3}
+.editor .palette{margin:8px 0 0;gap:3px}.editor .swatch{padding:5px 1px;gap:4px;font-size:10px;border-radius:8px}.editor .swatch i{width:26px;height:26px}
+.edit-views{flex:1;min-height:0;display:flex;margin:0;gap:0}
+.iso-edit{display:flex;flex-direction:column;align-items:center;width:100%;min-height:0;padding:7px 8px 5px;max-width:none}
+body[data-capture="front"] .iso-edit:nth-child(2),body[data-capture="rear"] .iso-edit:nth-child(1){display:none}
+.iso-head{width:100%;font-size:13px;flex:none}.mini-count{font-size:11px}
+.editable-cube{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.editable-cube svg{width:100%;height:100%;max-width:300px;max-height:100%;margin:0;overflow:visible}
+.iso-caption{font-size:12px;margin:1px 0 3px;line-height:1.25}
+.pose-instruction{margin:0;padding:6px 8px;gap:6px}.pose-instruction p{font-size:11px;line-height:1.3}.pose-symbol{font-size:22px}
+body[data-capture="front"] .pose-instruction{display:none}
+.editor .actions.split{flex-wrap:nowrap;gap:4px;margin:0}.editor .actions.split .linkbtn{font-size:11px;padding:0;text-align:left}.editor #inputProgress{font-size:11px}
+#coach{gap:7px}#coach .screen-kicker{display:none}#coach .section-head{display:block}
+#coach .section-head>.actions,#coachLabel{display:none}
+#phaseTitle{font-size:24px}#phaseText{font-size:12px;line-height:1.25;margin:3px 0 0}
+.stage-progress{margin:0;gap:4px;flex:none}
+.stage-item{font-size:0;gap:0}.stage-item i{height:5px}
+.fast-progress{padding:4px 8px;border-radius:8px;font-size:10px;margin:0;gap:4px}
+#earnedBanner{padding:5px 9px;margin:0;font-size:11px;border-radius:8px}
+#turnLayout{display:flex;flex:1;min-height:0;flex-direction:column;gap:6px}
+.lesson-content{flex:1;display:flex;flex-direction:column;min-height:0;gap:6px}
+.lesson-content>.lesson-card,.lesson-content>.cube-card,.lesson-content>.move-card,.lesson-content>.goal-panel,.lesson-content>.seq-panel{display:none}
+body[data-lesson="task"] .lesson-content>.lesson-card,body[data-lesson="task"] .lesson-content>.cube-card,body[data-lesson="turn"] .lesson-content>.cube-card,body[data-lesson="turn"] .lesson-content>.move-card,body[data-lesson="goal"] .lesson-content>.goal-panel,body[data-lesson="sequence"] .lesson-content>.seq-panel{display:flex}
+#lessonCard{flex:none;margin:0;padding:10px 11px;gap:5px;flex-direction:column;background:#edf7ef;border-color:#c5e0cc;border-radius:14px}
+.lesson-top{gap:4px}.lesson-tag{font-size:9px;letter-spacing:1px}.reward{font-size:11px;padding:3px 7px}
+.lesson-body{display:block}.lesson-body h2{font-size:18px;line-height:1.12;margin:3px 0 5px;letter-spacing:-.4px}
+.lesson-body p{font-size:13px;line-height:1.3;margin:5px 0}
+.piece-colors{gap:4px}.piece-colors span{font-size:10px;padding:2px 5px;gap:4px;border-radius:5px}.piece-colors i{width:12px;height:12px}
+.find-area{margin:4px 0 0;gap:4px;flex-wrap:nowrap}.find-area p{font-size:11.5px;line-height:1.2;min-width:0;margin:0;color:#446159}.find-area .btn{min-height:30px;font-size:10px;padding:4px 7px;flex:none}
+#turnLayout .cube-card{min-height:0;flex:1;flex-direction:column;padding:8px;gap:5px;order:0}
+.cube-card .cardtop{margin:0;align-items:center;gap:3px}.cube-card .small-label{font-size:9px}.cube-card h3{font-size:13px;margin:0}.cube-card .linkbtn{font-size:11px;padding:0}
+.coach-iso-pair{flex:1;min-height:0;gap:6px}
+.coach-iso-pair>div{display:flex;flex-direction:column;align-items:center;min-height:0;padding:4px 4px 2px;background:#f4f7f3;border-radius:10px}
+.iso-view-title{font-size:10px;margin:0 0 1px;flex:none}
+.coach-iso-pair .cube-display{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%;max-width:none;margin:0}
+.coach-iso-pair .cube-display svg{width:100%;height:100%;max-width:185px;max-height:100%}
+.hold-colors{gap:3px;flex:none}.hold-colors span{font-size:9px;white-space:nowrap;padding:3px 4px;gap:3px;border-radius:5px}.hold-colors i{width:10px;height:10px}
+body[data-lesson="task"] .playback,body[data-lesson="task"] #preview{display:none}
+.playback{margin:0;padding:5px;background:#f6faf6;border-radius:8px;flex:none}
+.playback-row{gap:4px;flex-wrap:nowrap}.playback-row .btn{min-height:31px;font-size:11px;padding:4px 5px;border-radius:7px}
+.playback-row select{font-size:11px;padding:4px 3px;max-width:85px;height:31px}
+.playback-nav{margin-top:4px}.playback-nav .btn{min-height:27px;font-size:10px}.playback-nav #playPosition{font-size:10px}
+.playback-track{height:4px;margin:4px 0 0}#alignPreview{min-height:20px;font-size:10px;padding:0}
+body[data-lesson="turn"] #turnLayout .cube-card{flex:1.15}
+#turnLayout .move-card{flex:1;min-height:0;flex-direction:column;gap:4px;padding:9px;order:0}
+.move-card .cardtop{margin:0;align-items:center}.move-card .cardtop .small-label{font-size:10px}
+.move-heading{margin:0;gap:8px;flex:none}
+.move-card .move-heading>span{width:44px;height:44px;min-width:44px;font-size:19px;border-radius:9px}
+.move-heading h3{font-size:15px;line-height:1.2;margin:0 0 2px}.move-heading p{font-size:11.5px;line-height:1.25}
+.direct-view{flex:1;min-height:0;margin:0;padding:5px 7px;gap:6px;border-radius:9px;display:flex;align-items:center}
+.direct-view #moveGraphic{width:38%;flex:0 0 38%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.direct-view #moveGraphic svg{height:100%;width:100%;max-width:130px;max-height:100%}
+.direct-view #moveExplain{font-size:11.5px;line-height:1.25}
+.move-card .sequence-info{display:none!important}
+.goal-panel,.seq-panel{flex:1;min-height:0;flex-direction:column;gap:8px}
+.goal-panel h3,.seq-panel h3{font-size:17px;margin:0}
+.goal-panel .lesson-goal-cube{flex:1;min-height:0;width:100%;max-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.goal-panel .lesson-goal-cube svg{width:100%;height:100%;max-width:260px;max-height:100%;min-height:0;flex:1}
+.goal-panel .lesson-goal-cube p{font-size:12px;margin:0;flex:none}
+.goal-panel .lesson-goal{font-size:13px;background:#e8f4e9;padding:9px;margin:0}
+.goal-panel .knowledge{font-size:11px;margin:0}
+.seq-head{display:flex;justify-content:space-between;align-items:center}
+.seq-panel .muted{font-size:12px;margin:0;line-height:1.35}
+.move-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:5px;flex:1;min-height:0}
+.move-tile{min-width:0;min-height:0;border:1px solid #d7e5d9;border-radius:10px;background:#f4f7f3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:2px;color:var(--ink)}
+.move-tile.current{background:#17694e;color:white;border-color:#17694e}
+.move-tile small{font-size:9px;line-height:1.1}.move-tile strong{font-size:19px;display:flex;align-items:center;gap:4px;line-height:1.1}.move-tile strong i{display:block;border:1px solid #919c8f;width:12px;height:12px;border-radius:3px}.move-tile span{font-size:10px}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:6px}.pager .btn{min-width:41px;min-height:32px;font-size:17px;padding:2px}.pager span{font-size:12px;font-weight:700;color:var(--muted)}.seq-legend{font-size:11px;color:var(--muted);margin:0;text-align:center}
+.lesson-footer{flex:none;display:flex;flex-direction:column;gap:3px}
+.step-controls{gap:6px;grid-template-columns:1fr 2.4fr}.step-controls .btn.large{min-height:43px;font-size:13px;padding:7px 6px}
+.lesson-links{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.lesson-links .btn,.lesson-links .video-jump{border:0;background:transparent;color:var(--accent);font-size:10px;padding:2px 0;min-height:22px;line-height:1.15;margin:0;text-decoration:none;text-align:center;flex:1}
+.scan-request{flex:1;min-height:0;display:flex;flex-direction:column-reverse;justify-content:center;gap:7px;padding:13px}
+.scan-request #nextCube{width:100%;flex:1;min-height:0;max-width:220px;display:flex;align-items:center;justify-content:center}.scan-request #nextCube svg{width:100%;height:100%;max-height:100%}
+.scan-request h2{font-size:21px;margin:4px 0}.scan-request p{font-size:12px;line-height:1.3;margin:4px 0}.scan-request .actions{margin-top:8px;flex-wrap:nowrap}.scan-request .hold-colors{justify-content:flex-start}
+#finished{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;gap:7px}#finished p{font-size:13px;margin:0}#solvedCube{flex:1;min-height:0;margin:0;display:flex;align-items:center;max-width:260px;width:100%}#solvedCube svg{height:100%;max-height:100%;width:100%}
+.screen-panel{gap:9px}.screen-panel .btn.large{width:100%}
+.hub-art{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:18px;background:#e7f0e7;border:1px solid #d7e7d8}.hub-art svg{height:100%;width:100%;max-height:100%;max-width:250px;padding:8px}
+#cubeHub .screen-intro,#learningEmpty .screen-intro{margin:2px 0;font-size:13px}
+#profile{gap:10px}
+.game-stats{margin:0;padding:12px;display:flex;gap:11px;flex-direction:column;align-items:stretch;border-radius:16px;box-shadow:none}
+.xp-main{min-width:0;max-width:none;gap:10px}.level-emblem{width:46px;height:46px;font-size:23px;border-radius:13px}
+.xp-title{font-size:12px}.xp-title span{font-size:12px}.xp-detail small{font-size:11px}
+.stats-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0}.stats-pair div{display:grid;grid-template-columns:22px auto;justify-content:center;background:#f3f6f1;border-radius:12px;padding:11px 6px;gap:3px}.stats-pair small{grid-column:span 2;font-size:11px}.stats-pair strong{font-size:19px}
+.profile-menu{display:flex;gap:9px;flex-direction:column;flex:1;min-height:0}
+.mode-switch{margin:0;padding:11px;border-radius:14px;gap:7px;flex-direction:column;align-items:stretch}.mode-switch .small-label{font-size:10px}.mode-switch p{font-size:12px;margin:3px 0 0}.mode-buttons{width:100%}.mode-buttons button{font-size:12px;padding:8px 6px}
+.profile-actions{padding:2px 11px;display:flex;flex-direction:column;align-items:stretch}.profile-actions>*{font-size:13px;min-height:42px;text-align:left;padding:9px 2px;text-decoration:none;display:flex;align-items:center;justify-content:space-between;color:var(--ink);font-weight:700;border-bottom:1px solid #e2e8e2}.profile-actions>*:last-child{border:0}.profile-actions button:after{content:"›";font-size:20px;color:var(--accent)}
+.profile-help{font-size:11px;line-height:1.35;color:var(--muted);padding:4px}
+.tabbar{display:grid;grid-template-columns:repeat(3,1fr);flex:none;padding:5px 16px calc(5px + env(safe-area-inset-bottom,0px));border-top:1px solid #dae5dc;background:#fff;gap:8px}
+.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:51px;border:0;background:transparent;color:#73847d;font-size:11px;font-weight:650;border-radius:12px}
+.tabbar button svg{width:23px;height:23px}.tabbar button.active{background:#e8f3e9;color:#17694e;font-weight:800}
+.pin-dialog{width:min(400px,calc(100% - 28px));padding:20px;border-radius:20px}.pin-dialog h2{font-size:22px}
+@media(min-width:600px){.app-shell{max-width:440px}}
+@media(max-height:780px){
+ .top{height:49px}.tabbar{padding-top:3px;padding-bottom:calc(3px + env(safe-area-inset-bottom,0px))}.tabbar button{min-height:45px}
+ main{padding:8px 12px 7px}#capture,#coach,.screen-panel{gap:6px}.screen-kicker{font-size:9px}
+ .section-head h2,#phaseTitle,h2{font-size:22px}#captureTitle{font-size:21px}
+ .section-head p{font-size:12px}.segmented button{min-height:30px}.three-upload #example{max-height:21vh;width:min(180px,23vh)}
+ .editor-top>.muted{font-size:11px}.editor .swatch i{width:23px;height:23px}
+ #lessonCard{padding:7px 9px;gap:2px}.lesson-body h2{font-size:17px;margin:2px 0 3px}.lesson-body p{font-size:12px;margin:3px 0}.find-area p{font-size:10.5px}
+ .piece-colors span{padding:1px 4px}.coach-iso-pair .cube-display svg{max-width:159px}
+ .direct-view #moveExplain{font-size:11px}.lesson-content{gap:5px}.move-heading h3{font-size:14px}
+ .step-controls .btn.large{min-height:39px}.lesson-links .btn,.lesson-links .video-jump{min-height:19px;font-size:10px}
+ .game-stats{gap:7px;padding:10px}.stats-pair div{padding:7px 5px}.profile-actions>*{min-height:35px}
+}
+@media(max-height:675px){
+ .top{height:44px}.tabbar button{min-height:39px}.tabbar button svg{width:20px;height:20px}
+ main{padding:6px 10px}#capture,#coach,.screen-panel{gap:5px}.screen-kicker{display:none}
+ .section-head h2,#phaseTitle,#captureTitle,h2{font-size:20px}.section-head p,#phaseText{font-size:11px}
+ .three-upload p{font-size:11px}.three-upload #example{max-height:18vh;width:min(150px,20vh)}
+ .segmented button{min-height:27px;font-size:11px}.notice{font-size:11px;padding:6px 8px}
+ .lesson-body p{font-size:11px}.lesson-body h2{font-size:16px}.find-area p{font-size:10px}
+ .coach-iso-pair .cube-display svg{max-width:139px}
+ .move-card .cardtop{display:none}.move-card .move-heading>span{width:35px;height:35px;min-width:35px;font-size:16px}
+ .direct-view #moveExplain{font-size:10.5px}.playback-row .btn{min-height:27px}.playback-nav .btn{min-height:24px}
+ .editor-top .small-label{display:none}.editor .swatch i{width:20px;height:20px}.pose-instruction p{font-size:10px}
+ .profile-help{font-size:10px}.profile-actions>*{min-height:33px}.mode-switch{padding:8px}
+}
+/* Spacious touch targets on Pro Max portrait; tighter variants retain all panels. */
+@media(min-height:781px){
+ .top{height:60px}.tabbar button{min-height:54px}.segmented button{min-height:39px;font-size:13px}
+ .lesson-body p{font-size:14px;line-height:1.35}.find-area p{font-size:12px}
+ .section-head p,.screen-intro{font-size:14px}.three-upload p{font-size:14px}
+ .editor-top>.muted{font-size:13px}.editor .swatch{font-size:11px;padding:7px 1px}.editor .swatch i{width:29px;height:29px}
+ .pose-instruction p,.notice{font-size:13px}.btn.large{min-height:49px;font-size:15px}
+ .direct-view #moveExplain{font-size:13px;line-height:1.35}.move-heading p{font-size:13px}.move-heading h3{font-size:17px}
+ .playback-row .btn{min-height:35px;font-size:12px}.playback-nav .btn{min-height:30px}
+ .lesson-links .btn,.lesson-links .video-jump{font-size:11px;min-height:26px}
+ .profile-actions>*{min-height:45px;font-size:14px}
+}
+/* The learning route shows the actual source slot and destination of the stone. */
+.lesson-route{display:grid;grid-template-columns:1fr 18px 1fr;gap:4px;align-items:center;margin:5px 0;background:#fff;border:1px solid #d5e7d8;border-radius:9px;padding:5px 7px}
+.lesson-route>div:not(.route-arrow){min-width:0;display:grid;gap:2px}
+.lesson-route span{color:#648579;font-size:9px;font-weight:850;letter-spacing:.7px}
+.lesson-route strong{color:var(--ink);font-size:11.5px;line-height:1.2;font-weight:750}
+.route-arrow{color:#17694e;font-size:18px;text-align:center;font-weight:800}
+.schema-preview{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;min-height:32px;padding:5px 6px;background:#dceee0;border:1px solid #c1ddc6;border-radius:8px;color:#17694e;font-weight:750;cursor:pointer}
+.schema-label{font-size:10px;text-align:left;white-space:nowrap}.schema-chips{display:flex;align-items:center;gap:3px;justify-content:flex-end;min-width:0}
+.schema-chip{display:inline-flex;align-items:center;gap:2px;background:#fff;border-radius:4px;padding:3px 4px;color:#172e29;font-size:11px;line-height:1.1;white-space:nowrap}
+.schema-chip i{width:7px;height:7px;border-radius:2px;border:1px solid #0002}.schema-more{font-size:10px}.schema-open{font-size:18px;line-height:1}
+#lessonCard .lesson-body p{margin:4px 0}
+#lessonCard .find-area{margin-top:5px}
+.proof-capture .capture-tabs,.proof-capture .manual-jump,.proof-capture #analyze,.proof-capture #photoEmpty .actions label:first-child{display:none!important}
+.proof-capture #photoEmpty .actions label:nth-child(2){background:#17694e;color:white;font-size:15px;min-height:46px;min-width:180px;border-color:#17694e}
+.proof-capture #photoEmpty #example{width:min(235px,26vh)}
+.proof-capture #requestPose{background:#e5f3e7;border:1px solid #c9e2cd;color:#17694e;font-size:13px;text-align:center}
+.proof-capture #requestPose .hold-colors span{background:#fff;font-size:11px;padding:4px 6px}
+.proof-capture #scanPill{background:#fff1cf;color:#835d13}
+.proof-capture #captureMessage.error{border:1px solid #efc3b5}
+.proof-capture #proofBack{min-height:44px}
+@media(min-height:781px){.lesson-route strong{font-size:13px}.lesson-route{padding:7px 9px}.schema-preview{min-height:38px}.schema-label{font-size:12px}.schema-chip{font-size:12px;padding:4px 5px}}
+@media(max-height:700px){.lesson-route{margin:3px 0;padding:4px 6px}.lesson-route strong{font-size:10.5px}.schema-preview{min-height:28px;padding:3px 5px}.schema-chip{padding:2px 3px}.schema-label{font-size:9px}.schema-chips{gap:2px}.lesson-route>div:not(.route-arrow){gap:1px}}
