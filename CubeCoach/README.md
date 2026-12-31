@@ -1,6 +1,6 @@
 # CubeCoach · Version 15
 
-Quellcode von [cube.niclasedge.com](https://cube.niclasedge.com).
+Quellcode von [niclasedge.github.io/cube](https://niclasedge.github.io/cube/).
 
 ## Lokal starten
 

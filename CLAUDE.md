@@ -1,6 +1,6 @@
 # cube
 
-CubeCoach, Lernhilfe für den 3×3-Zauberwürfel. Öffentlich ohne Login: https://cube.niclasedge.com
+CubeCoach, Lernhilfe für den 3×3-Zauberwürfel. Öffentlich ohne Login: https://niclasedge.github.io/cube/
 
 - **Stack:** reines HTML, CSS und JavaScript, kein Framework, kein Build, keine Pakete. Quelle ist `CubeCoach/dist` (Dateiübersicht: `CubeCoach/README.md`).
 - **Speicherung nur im Browser** (`localStorage`). Kein Backend, kein Upload. Die CSP in `index.html` und `full.html` sperrt mit `connect-src 'none'` ausgehende Verbindungen aus Skripten.
