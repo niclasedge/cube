@@ -20,6 +20,18 @@ const Course=(()=>{
     {id:"fliege",name:"Fliege",seq:"F' L F R' F' L' F R",tip:"Zwei gelbe Ecken liegen schräg gegenüber. Vorne rechts zeigt Gelb nach vorne."},
     {id:"doppel-sune",name:"Doppel-Sune",seq:"R U R' U R U' R' U R U2 R'",tip:"Keine Ecke ist gelb. Links und rechts leuchten je zwei Scheinwerfer."},
     {id:"pi",name:"Pi",seq:"R U2 R2 U' R2 U' R2 U2 R",tip:"Keine Ecke ist gelb. Nur links leuchten zwei Scheinwerfer."}]}]
+ },{
+  id:"letzte-schicht",title:"Letzte Schicht ordnen",
+  intro:"Oben ist alles gelb. Jetzt tauschst du erst die Ecken, dann die Kanten. Die Ansicht „Flach“ zeigt dabei alle vier Seiten zugleich.",
+  groups:[
+   {title:"1 · Ecken tauschen",goal:"corners",done:"Alle vier Ecken sitzen richtig.",cases:[
+    {id:"ecken-neben",name:"Nebeneinander",seq:"R U R' U' R' F R2 U' R' U' R U R' F'",tip:"Nur auf einer Seite haben beide Ecken dieselbe Farbe. Halte diese Seite links. Rechts tauschen die Ecken."},
+    {id:"ecken-kreuz",name:"Über Kreuz",seq:"F R U' R' U' R U R' F' R U R' U' R' F R F'",tip:"Auf keiner Seite haben beide Ecken dieselbe Farbe. Zwei Ecken tauschen schräg über die Mitte."}]},
+   {title:"2 · Kanten tauschen",goal:"all",done:"Der Würfel ist gelöst.",cases:[
+    {id:"kanten-rechts",name:"Dreieck rechts",seq:"R U' R U R U R U' R' U' R2",tip:"Eine Seite ist fertig. Halte sie hinten. Die Kante vorne gehört nach rechts."},
+    {id:"kanten-links",name:"Dreieck links",seq:"R2 U R U R' U' R' U' R' U R'",tip:"Eine Seite ist fertig. Halte sie hinten. Die Kante vorne gehört nach links."},
+    {id:"kanten-gegenueber",name:"Gegenüber",seq:"R2 L2 D R2 L2 U2 R2 L2 D R2 L2",tip:"Keine Seite ist fertig. Jede Kante gehört auf die Seite gegenüber."},
+    {id:"kanten-eck",name:"Über Eck",seq:"R' U' R U' R U R U' R' U R U R2 U' R' U2",tip:"Keine Seite ist fertig. Die Kanten tauschen paarweise: vorne mit links, hinten mit rechts."}]}]
  }];
  const split=s=>s.split(" "),back=m=>m.endsWith("2")?m:m.endsWith("'")?m[0]:m+"'";
  const cases=course=>course.groups.flatMap(g=>g.cases.map(c=>({...c,goal:g.goal,done:g.done})));
@@ -30,10 +42,24 @@ const Course=(()=>{
  }
  const moves=(item,turned=0)=>[...(turned?[back(DIRS[turned])]:[]),...split(item.seq)];
  const below=S.map((s,i)=>i).filter(i=>S[i].p[1]<1);
- const ringed=[1,3,5,7];
+ const top=size=>C.cubies.filter(g=>g.length===size&&g.every(i=>S[i].p[1]===1)).flat();
+ const corners=top(3),parts={cross:[1,3,5,7],top:[0,1,2,3,5,6,7,8],corners:[...new Set([0,1,2,3,5,6,7,8,...corners])],all:S.map((s,i)=>i)};
+ const fits=(state,goal)=>parts[goal].every(i=>state[i]===C.solved[i]);
+ // Corners only have to match each other; the top layer may still be turned.
+ const turnedFits=(state,goal)=>DIRS.some(d=>fits(d?C.apply(state,d):state,goal));
  function solved(state,goal){
-  return below.every(i=>state[i]===C.solved[i])&&(goal==="cross"?ringed:[0,1,2,...ringed.slice(1),6,8]).every(i=>state[i]===0);
+  return below.every(i=>state[i]===C.solved[i])&&(goal==="corners"?turnedFits(state,goal):fits(state,goal));
  }
+ // Everything is in order except for a last turn of the top layer.
+ const almost=(state,goal)=>goal==="all"&&!solved(state,goal)&&turnedFits(state,goal);
+ // Where the top pieces of this step belong: pairs of top cells [from,to].
+ function swaps(state,goal){
+  const size={corners:3,all:2}[goal];if(!size)return [];
+  const id=(g,s)=>g.map(i=>s[i]).sort().join(),cell=g=>g.find(i=>S[i].f===0),pieces=C.cubies.filter(g=>g.length===size&&g.every(i=>S[i].p[1]===1));
+  return pieces.map(g=>[cell(g),cell(pieces.find(h=>id(h,C.solved)===id(g,state)))]).filter(([a,b])=>a!==b);
+ }
+ // Cards show only what decides the case.
+ const shown=(goal,color,i)=>goal==="all"||color===0||goal==="corners"&&corners.includes(i);
  // A half turn may be entered as two equal quarter turns, in either direction.
  // Returns null for a wrong turn, otherwise the open half and whether the move is complete.
  function enter(expected,half,turn){
@@ -53,5 +79,5 @@ const Course=(()=>{
   }
   return best;
  }
- return {list,cases,start,moves,solved,enter,swipe,back};
+ return {list,cases,start,moves,solved,almost,swaps,shown,enter,swipe,back};
 })();

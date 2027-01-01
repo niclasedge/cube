@@ -30,6 +30,14 @@ const Flat=(()=>{
   const shaft=(c,w)=>'<path d="M'+pts([a])+'L'+pts([[b[0]-12*x,b[1]-12*y]])+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"/>';
   return '<g pointer-events="none">'+shaft("#fff",10)+shaft(ink,5.5)+(twice?head(13):"")+head(0)+'</g>';
  }
+ // Piece swaps between cells of the shown side; a pair gets one line with two heads.
+ const middle=k=>[A+(k%3+.5)*W,A+(Math.floor(k/3)+.5)*W];
+ function links(pairs){
+  return pairs.filter(([a,b])=>a<b||!pairs.some(([c,d])=>c===b&&d===a)).map(([a,b])=>{
+   const from=middle(a),to=middle(b),both=pairs.some(([c,d])=>c===b&&d===a);
+   return arrow(from,to)+(both?arrow([0,1].map(k=>(from[k]+to[k])/2),from):"");
+  }).join("");
+ }
  // Row of the front side that travels with a neighbouring layer, in turn direction.
  function track(f,m){
   const turned=C.FACE.indexOf(m[0]),side=sides(f).find(([,n])=>dot(n,S[turned*9+4].n)===1);
@@ -42,10 +50,11 @@ const Flat=(()=>{
  function draw(arr,f,opt={}){
   let out='<polygon points="76,22 164,22 198,54 218,76 218,164 198,186 164,218 76,218 42,186 22,164 22,76 42,54" fill="'+ink+'" stroke="'+ink+'" stroke-width="10" stroke-linejoin="round"/>',over="";
   for(const {i,q} of layout[f]){
-   const color=opt.only!=null&&arr[i]!==opt.only?grey:col(arr[i]);
+   const color=opt.show&&!opt.show(i)?grey:col(arr[i]);
    out+=poly(q,color,opt.pick?'data-pick="'+opt.pick[i]+'" tabindex="0" role="button" aria-label="'+name(arr[i])+(Math.floor(i/9)===f?", Fläche":", Kante")+'"':opt.swipe?'data-i="'+i+'"':"");
    if(opt.mark?.includes(i)){const [x,y]=[0,1].map(k=>q.reduce((s,p)=>s+p[k],0)/4);over+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="#132c35" stroke="#fff" stroke-width="2" pointer-events="none"/>'}
   }
+  if(opt.links)over+=links(opt.links);
   if(opt.move){
    if(C.FACE.indexOf(opt.move[0])===f)over+='<g pointer-events="none">'+faceArrow([[A,A],[Z,A],[Z,Z],[A,Z]],opt.move)+'</g>';
    else{const t=track(f,opt.move);if(t)over+=arrow(...t,opt.move.endsWith("2"))}

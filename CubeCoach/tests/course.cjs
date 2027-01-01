@@ -5,8 +5,12 @@ ctx.self=ctx;ctx.window=ctx;
 for(const f of ["solver","partial","proof","vision","three","tutor","flat","course"])vm.runInContext(fs.readFileSync("dist/"+f+".js","utf8"),ctx,{filename:f});
 vm.runInContext(`
 const S=C.stickers,items=Course.list.flatMap(Course.cases),turns=[0,1,2,3];
-assert.equal(items.length,10);assert.equal(new Set(items.map(c=>c.id)).size,10);
+assert.equal(items.length,16);assert.equal(new Set(items.map(c=>c.id)).size,16);
 const lower=S.map((s,i)=>i).filter(i=>S[i].p[1]<1),yellow=s=>s.map((v,i)=>v===0?i:-1).filter(i=>i>=0).join();
+// Side colours as the learner compares them: steps around the cube from the
+// left corner to the other corner, and for edges also to the middle.
+const ring=[2,1,5,4],rows=["0,0,1","1,0,0","0,0,-1","-1,0,0"].map(n=>S.map((s,i)=>i).filter(i=>S[i].n.join()===n&&S[i].p[1]===1).sort((a,b)=>{const f=S[a].n,x=p=>p[0]*f[2]-p[2]*f[0];return x(S[a].p)-x(S[b].p)}));
+const sides=(s,goal)=>rows.map(([a,m,b])=>{const d=i=>(ring.indexOf(s[i])-ring.indexOf(s[a])+4)%4;return d(b)+(goal==="all"?"/"+d(m):"")}).join();
 const seen=new Map();
 for(const item of items)for(const t of turns){
  const s=Course.start(item,t);
@@ -17,7 +21,7 @@ for(const item of items)for(const t of turns){
  assert.ok(Course.solved(C.run(s,list),item.goal),item.id+" reaches its goal");
  // Every rotation of a pattern belongs to one case only. Only the cross
  // matters in the first group, so corners are left out there.
- const look=item.goal+":"+(item.goal==="cross"?[1,3,5,7].filter(i=>s[i]===0).join():yellow(s));
+ const look=item.goal+":"+(item.goal==="cross"?[1,3,5,7].filter(i=>s[i]===0).join():item.goal==="top"?yellow(s):sides(s,item.goal));
  assert.ok(!seen.has(look)||seen.get(look)===item.id,look);seen.set(look,item.id);
 }
 assert.ok(!Course.solved(C.apply(C.solved,"R"),"top"));assert.ok(Course.solved(C.apply(C.solved,"U"),"top"));
@@ -31,7 +35,18 @@ for(const [id,...facts] of [
  ["chamaeleon",[BR,up],[FR,up],[FL,front],[BL,rear]],["scheinwerfer",[BL,up],[BR,up],[FL,front],[FR,front]],
  ["fliege",[BR,up],[FL,up],[FR,front]],["doppel-sune",[FR,right],[BR,right],[FL,left],[BL,left]],["pi",[FL,left],[BL,left],[FR,front],[BR,rear]]])
  for(const f of facts)assert.ok(has(id,...f),id+" "+f);
-console.log("10 course cases in 40 positions passed");
+// Last layer: top stays yellow, and the hints name the right swaps.
+const last=id=>{const c=items.find(c=>c.id===id),s=Course.start(c);assert.ok([0,1,2,3,4,5,6,7,8].every(i=>s[i]===0));return Course.swaps(s,c.goal).map(x=>x.join(">")).sort().join(" ")};
+const [BLc,Be,BRc,Le,,Re,FLc,Fe,FRc]=[0,1,2,3,4,5,6,7,8],way=(...x)=>x.map(y=>y.join(">")).sort().join(" ");
+assert.equal(last("ecken-neben"),way([BRc,FRc],[FRc,BRc]));
+assert.ok([way([BLc,FRc],[FRc,BLc]),way([BRc,FLc],[FLc,BRc])].includes(last("ecken-kreuz")));
+assert.equal(last("kanten-rechts"),way([Fe,Re],[Re,Le],[Le,Fe]));assert.equal(last("kanten-links"),way([Fe,Le],[Le,Re],[Re,Fe]));
+assert.equal(last("kanten-gegenueber"),way([Fe,Be],[Be,Fe],[Le,Re],[Re,Le]));assert.equal(last("kanten-eck"),way([Fe,Le],[Le,Fe],[Be,Re],[Re,Be]));
+const nb=Course.start(items.find(c=>c.id==="ecken-neben"));
+assert.deepEqual(rows.map(([a,,b])=>nb[a]===nb[b]),[false,false,false,true]);
+assert.ok(Course.solved(C.apply(C.solved,"U"),"corners"));assert.ok(!Course.solved(C.apply(C.solved,"U"),"all"));
+assert.ok(Course.almost(C.apply(C.solved,"U"),"all"));assert.ok(!Course.almost(C.solved,"all"));assert.ok(!Course.almost(C.apply(C.solved,"R"),"all"));
+console.log("16 course cases in 64 positions passed");
 
 // Guided input: half turns accept two equal quarters, nothing else.
 assert.deepEqual(Course.enter("R",null,"R"),{half:null,complete:true});

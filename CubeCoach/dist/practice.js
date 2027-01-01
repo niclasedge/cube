@@ -1,20 +1,34 @@
 "use strict";
 // Practice page: a virtual cube the learner turns by swiping or with buttons.
 (()=>{
- const by=id=>document.getElementById(id),KEY="cube-coach-courses-v1",course=Course.list[0],items=Course.cases(course);
+ const by=id=>document.getElementById(id),KEY="cube-coach-courses-v1";
  const WORDS={R:"rechte Seite",L:"linke Seite",U:"obere Schicht",D:"untere Schicht",F:"vordere Seite",B:"hintere Seite"};
  const spoken=m=>WORDS[m[0]]+" "+(m.endsWith("2")?"halb drehen":m.endsWith("'")?"gegen den Uhrzeigersinn":"im Uhrzeigersinn");
  const colors=s=>s.map(v=>DEMO[v]),scrollHome=()=>{document.querySelector("main").scrollTop=0};
- let learned=new Set();
- try{const d=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(d?.[course.id]))learned=new Set(d[course.id].filter(id=>items.some(c=>c.id===id)))}catch(e){}
- const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({[course.id]:[...learned]}))}catch(e){}};
+ const done=new Map(Course.list.map(c=>[c.id,new Set()]));
+ try{
+  const d=JSON.parse(localStorage.getItem(KEY));
+  for(const c of Course.list)if(Array.isArray(d?.[c.id]))done.set(c.id,new Set(d[c.id].filter(id=>Course.cases(c).some(x=>x.id===id))));
+ }catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries([...done].map(([id,set])=>[id,[...set]]))))}catch(e){}};
+ const openCourse=()=>Course.list.find(c=>done.get(c.id).size<Course.cases(c).length);
+ let course,items,learned;
+ const select=c=>{course=c;items=Course.cases(c);learned=done.get(c.id)};
+ select(openCourse()||Course.list[0]);
  let item=null,turned=0,mixed=false,kind="guided",look="3d",state=null,list=[],pos=0,half=null,trail=[],finished=false,raf=0;
 
+ function card(c){
+  const s=Course.start(c);
+  return Flat.draw(colors(s),0,{show:i=>Course.shown(c.goal,s[i],i),links:Course.swaps(s,c.goal),label:""});
+ }
  function renderHome(){
-  by("courseTitle").textContent=course.title;by("courseIntro").textContent=course.intro;
+  by("courseIntro").textContent=course.intro;
+  by("coursePick").innerHTML=Course.list.map(c=>'<button type="button" data-course="'+c.id+'" aria-pressed="'+(c===course)+'"'+(c===course?' class="active"':'')+'>'+c.title+'</button>').join("");
+  by("coursePick").querySelectorAll("button").forEach(b=>b.onclick=()=>{select(Course.list.find(c=>c.id===b.dataset.course));renderHome();by("coursePick").querySelector(".active").focus({preventScroll:true})});
   by("courseCount").textContent=learned.size+" / "+items.length+" geschafft";
-  by("courseNext").textContent=!learned.size?"Kurs starten":learned.size<items.length?"Weiter: "+items.find(c=>!learned.has(c.id)).name:"Von vorne üben";
-  by("courseGroups").innerHTML=course.groups.map(g=>'<h3>'+g.title+'</h3><div class="case-grid">'+g.cases.map(c=>'<button type="button" class="case-card'+(learned.has(c.id)?' learned':'')+'" data-case="'+c.id+'">'+Flat.draw(colors(Course.start(c)),0,{only:1,label:""}).replace('role="img" aria-label=""','aria-hidden="true"')+'<span>'+c.name+(learned.has(c.id)?' <b>✓<span class="sr-only"> geschafft</span></b>':'')+'</span></button>').join("")+'</div>').join("");
+  const later=openCourse();
+  by("courseNext").textContent=!learned.size?"Kurs starten":learned.size<items.length?"Weiter: "+items.find(c=>!learned.has(c.id)).name:later?"Nächster Kurs":"Von vorne üben";
+  by("courseGroups").innerHTML=course.groups.map(g=>'<h3>'+g.title+'</h3><div class="case-grid">'+g.cases.map(c=>items.find(x=>x.id===c.id)).map(c=>'<button type="button" class="case-card'+(learned.has(c.id)?' learned':'')+'" data-case="'+c.id+'">'+card(c).replace('role="img" aria-label=""','aria-hidden="true"')+'<span>'+c.name+(learned.has(c.id)?' <b>✓<span class="sr-only"> geschafft</span></b>':'')+'</span></button>').join("")+'</div>').join("");
   by("courseGroups").querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>open(items.find(c=>c.id===b.dataset.case)));
  }
  function home(){
@@ -46,10 +60,11 @@
  }
  function drawCube(arr=colors(state),m=expected(),t=0){
   const label="Würfel zum Drehen, Fall "+(mixed&&kind==="solo"&&!finished?"unbekannt":item.name);
-  by("practiceCube").innerHTML=look==="flat"?Flat.draw(arr,0,{only:1,swipe:true,move:m,label}):
+  by("practiceCube").innerHTML=look==="flat"?Flat.draw(arr,0,{swipe:true,move:m,label}):
    Tutor.frame(arr,m,t,{swipe:true,label}).replace("</svg>",(m&&!t?hiddenArrow(m):"")+"</svg>");
  }
  function render(){
+  const focused=document.activeElement;
   by("practiceTitle").textContent=mixed&&kind==="solo"&&!finished?"Welcher Fall?":item.name;
   by("practiceCount").textContent=mixed?"Gemischt":items.findIndex(c=>c.id===item.id)+1+" / "+items.length;
   const unknown=mixed&&kind==="solo"&&!finished;
@@ -62,7 +77,7 @@
   by("practiceUndo").disabled=!trail.length;by("practiceReset").disabled=!trail.length;
   by("practiceMain").textContent=!finished?(kind==="guided"?"Zug zeigen ▶":mixed?"Lösung zeigen":"Anleitung"):kind==="guided"&&!mixed?"Jetzt ohne Hilfe":"Nächster Fall";
   // A button that just became unavailable must not swallow the keyboard focus.
-  if(document.activeElement?.disabled)by("practiceMain").focus({preventScroll:true});
+  if(focused?.disabled)by("practiceMain").focus({preventScroll:true});
   drawCube();
  }
  function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
@@ -86,7 +101,7 @@
    finished=true;half=null;
    if(kind==="solo"){learned.add(item.id);save()}
   }
-  render();say();animate(before,m);
+  render();say(!finished&&kind==="solo"&&Course.almost(state,item.goal)?"Fast fertig: Drehe noch die obere Schicht.":"");animate(before,m);
  }
  function undo(){
   if(!trail.length)return;
@@ -102,7 +117,10 @@
   if(next)open(next);else home();
  };
  by("practiceUndo").onclick=undo;by("practiceReset").onclick=reset;by("practiceBack").onclick=home;
- by("courseNext").onclick=()=>open(items.find(c=>!learned.has(c.id))||items[0]);by("courseMixed").onclick=shuffle;
+ by("courseNext").onclick=()=>{
+  const next=items.find(c=>!learned.has(c.id)),other=openCourse();
+  if(!next&&other){select(other);renderHome();scrollHome()}else open(next||items[0]);
+ };by("courseMixed").onclick=shuffle;
  document.querySelectorAll("[data-practice-mode]").forEach(b=>b.onclick=()=>choose(b.dataset.practiceMode));
  document.querySelectorAll("[data-practice-view]").forEach(b=>b.onclick=()=>{look=b.dataset.practiceView;stop();render()});
  by("practicePad").innerHTML=["","'"].map(s=>[..."RUFLDB"].map(f=>'<button type="button" data-turn="'+f+s+'" aria-label="'+notation(f+s)+", "+spoken(f+s)+'"><i style="background:'+col(DEMO[C.FACE.indexOf(f)])+'"></i>'+notation(f+s)+'</button>').join("")).join("");
