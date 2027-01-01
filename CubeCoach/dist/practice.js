@@ -18,12 +18,12 @@
   by("courseGroups").querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>open(items.find(c=>c.id===b.dataset.case)));
  }
  function home(){
-  stop();const last=item;item=null;by("practice").hidden=true;by("courseHome").hidden=false;renderHome();scrollHome();
+  stop();const last=item;item=null;by("practice").hidden=true;by("courseHome").hidden=false;window.mobileTitleRow();renderHome();scrollHome();
   (by("courseGroups").querySelector('[data-case="'+last?.id+'"]')||by("courseTitle")).focus({preventScroll:true});
  }
  function open(next,mix=false){
   item=next;mixed=mix;turned=mix?Math.floor(Math.random()*4):0;kind=mix?"solo":"guided";
-  by("courseHome").hidden=true;by("practice").hidden=false;reset();scrollHome();
+  by("courseHome").hidden=true;by("practice").hidden=false;window.mobileTitleRow();reset();scrollHome();
   by("practiceTitle").focus({preventScroll:true});
  }
  function shuffle(){const rest=items.filter(c=>c.id!==item?.id);open(rest[Math.floor(Math.random()*rest.length)],true)}

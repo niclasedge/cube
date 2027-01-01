@@ -122,6 +122,13 @@
  }
  window.mobileScanStatus=sideStatus;
  window.mobileScanRefresh=updateSideControls;
+ // The XP badge sits at the end of whichever title row is on screen. The
+ // profile shows the full statistics instead.
+ function placeXP(){
+  const badge=by("headerXP"),row=[...document.querySelectorAll("[data-title-row]")].find(r=>r.offsetParent);
+  if(row&&badge.parentNode!==row)row.append(badge);
+ }
+ window.mobileTitleRow=placeXP;
  function sync(){
   const capturing=!capture.hidden, hasCoach=!coach.hidden;
   by("profile").hidden=screen!=="profile";by("cubeHub").hidden=screen!=="cube"||capturing;
@@ -149,6 +156,7 @@
   proofConfirm.disabled=review&&(proofDraft.raw.some(c=>c<0)||proofIssues().size>0);
   by("clearPoints").textContent="Ecken setzen";updateSideControls();
 
+  placeXP();
  }
  function navigate(next){if(proofSession&&next==="lesson"){if(confirm("Foto-Check abbrechen? Die Aufgabe bleibt offen; es werden noch keine XP vergeben."))cancelProof();return}if(next!==screen&&screen==="lesson"&&(playing||raf)){stopPlayback();renderCoach()}screen=next;sync();scrollHome()}
  function capTab(next){
@@ -339,7 +347,7 @@
   const pose=by("captureSub").textContent;
   if(proofSession)showDetails("Foto-Check",[pose,"Fotografiere drei sichtbare Seiten. Die App erkennt den Würfel automatisch. Tippe auf „Farben bearbeiten“ und wähle für jedes pulsierende Feld die richtige Farbe. Zum Ändern eines anderen Feldes tippst du es zuerst an. Bestätige dann die Farben. Wenn die Prüfung nicht möglich ist, kannst du ohne XP vom korrigierten Würfelstand weiterlernen."]);
   else if(captureTab==="photo")showDetails("Foto vorne und hinten",["Wähle die Ansicht und fotografiere drei Seiten. Du kannst mit jeder Ansicht beginnen.","Für das zweite Foto drehst du den ganzen Würfel, bis die drei Mittelfarben wie angezeigt liegen. Drehe keine einzelne Ebene.","Wähle für jedes pulsierende Feld die passende Farbe. Ein Ausrufezeichen zeigt widersprüchliche Mittelfarben. Über Foto kannst du die Aufnahme wieder ansehen."]);
-  else showDetails("Farben bearbeiten",["Im geführten Modus wählst du nur die Farbe für das pulsierende Feld. Das nächste Feld wird automatisch markiert. Tippe auf ein beliebiges Feld, um es direkt auszuwählen. Mit „Frei malen“ kannst du mehrere Felder derselben Farbe antippen.","Wende für ISO hinten den ganzen Würfel, ohne eine Schicht zu drehen. Orientiere dich an den angezeigten drei Mittelfarben.","Sobald genug Farben bekannt sind, starte die Lernaufgabe."]);
+  else showDetails("Farben bearbeiten",["Im geführten Modus wählst du nur die Farbe für das pulsierende Feld. Das nächste Feld wird automatisch markiert. Tippe auf ein beliebiges Feld, um es direkt auszuwählen. Mit „Frei malen“ kannst du mehrere Felder derselben Farbe antippen.","Wende für „Hinten“ den ganzen Würfel, ohne eine Schicht zu drehen. Orientiere dich an den angezeigten drei Mittelfarben.","Sobald genug Farben bekannt sind, starte die Lernaufgabe."]);
  };
  by("coachInfo").onclick=()=>{
   if(!flat[cursor])return;

@@ -1,3 +1,8 @@
+/* No app header: the title row of each screen carries the XP badge. */
+main{padding-top:calc(7px + env(safe-area-inset-top,0px))}
+.title-row{display:flex;align-items:center;gap:8px;flex:none;width:100%}
+.title-row h2{flex:1;min-width:0;text-align:left}
+.header-xp{flex:none;gap:3px;min-height:32px;padding:4px 8px;white-space:nowrap}
 /* Flat view, course list and practice page. */
 .tabbar{grid-template-columns:repeat(4,1fr)}
 body[data-iso="flat"] .coach-iso-pair>[data-iso-panel="flat"]{display:flex;flex-direction:column;gap:5px}
@@ -17,7 +22,7 @@ body[data-iso="flat"] .coach-iso-pair>[data-iso-panel="flat"]{display:flex;flex-
 .practice-tip{min-height:42px}
 .practice-card{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:4px;padding:8px}
 .practice-look{flex-direction:column;width:58px}
-.practice-cube{flex:1;min-width:0;height:clamp(200px,calc(100dvh - 548px),370px);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.practice-cube{flex:1;min-width:0;height:clamp(200px,calc(100dvh - 508px),370px);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .practice-cube svg{display:block;width:100%;height:100%}
 .practice-seq{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:29px}
 .practice-seq span{min-width:29px;padding:3px 5px;border:1px solid #d8e3da;border-radius:7px;background:#fff;font-size:14px;font-weight:750;text-align:center}

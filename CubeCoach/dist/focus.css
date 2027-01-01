@@ -2,7 +2,6 @@
    an intrinsic SVG or card height. Only essential controls remain on screen. */
 :root{--app-bg:#f5f7f3}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
-.top{height:44px;padding:0 12px}.brand{font-size:21px;letter-spacing:-1.1px}.logo{grid-template-columns:repeat(2,8px);gap:2px}.logo i{width:8px;height:8px}
 .header-xp{padding:5px 10px;font-size:12px}.xp-star{font-size:14px}
 main{padding:7px 9px 7px}
 #capture,#coach,.screen-panel{gap:6px}
@@ -132,7 +131,7 @@ body:not([data-lesson="task"]) #findArea{display:none!important}
 .profile-help{font-size:12px}
 .mode-switch{padding:9px}.mode-switch p{font-size:12px}
 @media(min-height:800px){
- .top{height:48px}.tabbar button{min-height:47px}
+ .tabbar button{min-height:47px}
  .editor .swatch{min-height:51px}.editor .swatch i{height:30px;width:33px}
  .capture-toolbar .segmented button,.lesson-tabs button{min-height:37px}
  .capture-bottom .btn,.step-controls .btn.large{min-height:46px}
@@ -145,7 +144,7 @@ body:not([data-lesson="task"]) #findArea{display:none!important}
  .schema-chip{font-size:10px;padding:2px 3px}.schema-label{font-size:10px}.hold-colors span{font-size:10px}
 }
 @media(max-height:650px){
- .top{height:40px}.tabbar button{min-height:39px}
+ .tabbar button{min-height:39px}
  main{padding:5px 7px}#capture,#coach,.screen-panel{gap:4px}
  .capture-toolbar .segmented button,.lesson-tabs button{min-height:30px}.info-btn{width:32px;height:32px}
  .editor .swatch{min-height:42px}.editor .swatch i{height:23px;width:25px}
@@ -159,7 +158,6 @@ body[data-lesson-active="no"] #coach .section-head{display:none}
 /* Override legacy ID-constrained thumbnail widths, including direct rotation. */
 #turnLayout #moveGraphic{width:100%;height:auto;max-width:none;min-height:0;margin:0;flex:1 1 0}
 .capture-bottom .manual-jump{min-height:32px;font-size:13px;padding:5px 8px}
-
 /* Protected drawing area: normal screens still fill the available viewport,
    but errors or long content may extend the inner scroll area rather than
    compress the front/rear view. The header and bottom navigation stay fixed. */
@@ -192,7 +190,6 @@ main{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-ove
 .dismiss-notice:active{background:#e4efe5}
 .pin-error-row{display:flex;align-items:center;gap:7px}.pin-error-row .pin-error{flex:1;margin:0;min-height:0}.pin-error-row .pin-error:empty+.dismiss-notice{display:none}
 .dismiss-notice{min-width:44px;height:44px}
-
 /* Proof review preserves the original photograph and presents the large,
    independently editable actual-colour cube, never the predicted goal. */
 .proof-capture .capture-bottom{flex-wrap:wrap}
@@ -204,7 +201,6 @@ body[data-review="yes"] #capture .editable-cube{min-height:var(--cube-floor)}
 body[data-review="yes"] #capture .editor .actions.split{font-size:12px}
 body[data-review="yes"] .capture-toolbar #scanPill{background:#e5f3e7;color:#17694e}
 body[data-review="yes"] .capture-toolbar #captureTitle{font-size:19px}
-
 /* Each photo is paired with its own editable view. */
 .scanner .photo-sides{gap:4px;padding:3px;background:#e6ede7}
 .scanner .photo-sides button{min-height:38px;font-size:14px}
@@ -215,7 +211,6 @@ body[data-review="yes"] .capture-toolbar #captureTitle{font-size:19px}
 #capture .editable-cube polygon[data-idx]{touch-action:manipulation}
 #capture .manual-jump{min-height:42px;font-size:14px}
 #capture #requestPose .hold-colors{flex-wrap:wrap}
-
 /* The active field and conflicting centres remain legible without motion. */
 .field-guide{display:flex;align-items:center;gap:6px;min-height:44px;background:#e6f1e8;border-radius:11px;padding:4px 7px 4px 10px;margin-bottom:5px;color:#164e3c}
 .guide-text{font-size:14px;line-height:1.28;font-weight:650;flex:1}
@@ -232,7 +227,6 @@ body[data-review="yes"] .capture-toolbar #captureTitle{font-size:19px}
 @media(prefers-reduced-motion:reduce){#capture .editable-cube polygon.center-conflict,#capture .editable-cube polygon.next-field{animation:none}}
 @keyframes alert-ring{50%{box-shadow:inset 0 0 0 2px #bc4329}}
 @media(prefers-reduced-motion:no-preference){.photo-alert{animation:alert-ring 1.4s ease-in-out infinite}}
-
 /* Picture-led lessons */
 #lessonCard{position:relative;padding:6px;gap:0}
 #lessonCard .lesson-top{position:absolute;bottom:13px;right:13px;pointer-events:none}
@@ -246,8 +240,8 @@ body[data-review="yes"] .capture-toolbar #captureTitle{font-size:19px}
 #lessonSchema{display:flex;align-items:center;justify-content:flex-start;gap:9px;padding:7px 80px 7px 10px;background:#17694e;border:none;min-height:40px;color:#fff;font-size:14px}
 #lessonSchema span+span{font-size:12px;color:#d4f1df}
 #lessonCard .reward{display:flex;align-items:center;justify-content:center;height:26px;padding:3px 7px}
-#turnLayout .coach-iso-pair .cube-display,#turnLayout #moveGraphic{min-height:clamp(220px,calc(100dvh - 524px),370px)}
-body[data-lesson="task"] #turnLayout .cube-display{min-height:clamp(222px,calc(100dvh - 535px),370px)}
+#turnLayout .coach-iso-pair .cube-display,#turnLayout #moveGraphic{min-height:clamp(220px,calc(100dvh - 520px),370px)}
+body[data-lesson="task"] #turnLayout .cube-display{min-height:clamp(222px,calc(100dvh - 520px),370px)}
 #coach .coach-iso-pair svg [data-pick]{cursor:pointer;touch-action:manipulation}
 #turnLayout .move-card .move-heading h3{font-size:15px;line-height:1.2}
 #turnLayout .move-card .move-heading p{font-size:13px;line-height:1.28;margin-top:3px;color:#42574d}
@@ -279,7 +273,7 @@ body[data-lesson="task"] #turnLayout .cube-display{min-height:clamp(222px,calc(1
 }
 #goalPanel .milestones{flex:none;padding:3px}
 #goalPanel .milestones button{min-height:37px;font-size:14px}
-#goalPanel #goalCube{min-height:clamp(236px,calc(100dvh - 452px),398px)}
+#goalPanel #goalCube{min-height:clamp(236px,calc(100dvh - 412px),398px)}
 #turnLayout .move-card .move-heading{display:flex;align-items:center}
 #turnLayout #lessonRoute .stone-copy{display:block}
 #turnLayout .lesson-route .stone-copy strong{display:block}
