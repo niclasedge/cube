@@ -22,20 +22,23 @@ Die Dateien in **dist** sind die direkt bearbeitbaren Quelldateien. Es gibt kein
 | mobile.js | Navigation, Zugfolge, Wiedergabe und Hilfen |
 | tutor.js | 3D-Projektion, Abbildungen der Steine, Erklärungen und Bewegungen |
 | three.js | Würfelstand, Farbeingabe, Lernablauf, lokale Speicherung und Punkte |
+| flat.js | Flache Ansicht: eine Seite von vorne, Nachbarseiten als Streifen |
+| course.js | Kurse: Fälle, Zugfolgen, Zielprüfung und Zuordnung von Wischen zu Zügen |
+| practice.js | Kursübersicht und Üben am drehbaren Würfel |
 | vision.js | Erkennung der Eckpunkte und Stickerfarben |
 | solver.js, partial.js | Drehungen, Lernphasen und Planung bei unvollständigen Würfeldaten |
 | fast.js, partial-worker.js | Schnelllösung und Hintergrundberechnung |
 | proof.js | Foto-Check und Bewertung des Fortschritts |
-| style.css, three.css, mobile.css, focus.css | Gestaltung in Ladereihenfolge, zuletzt die mobilen Anpassungen |
+| style.css, three.css, mobile.css, focus.css, course.css | Gestaltung in Ladereihenfolge, zuletzt die mobilen Anpassungen |
 | full.html, app.js, worker.js | Weitere Ansicht mit ausführlicher Anleitung |
 | manifest.webmanifest, icon-*.png | Startbildschirm und App-Symbole |
 
 ## Testen und veröffentlichen
 
-Mit `npm test` im Projektordner laufen die fünf enthaltenen Testskripte. Ein einzelner Test lässt sich beispielsweise mit `node tests/tutor.cjs` starten.
+Mit `npm test` im Projektordner laufen die sechs enthaltenen Testskripte. Ein einzelner Test lässt sich beispielsweise mit `node tests/tutor.cjs` starten.
 
 Für Webhosting veröffentlichst du den Inhalt von **dist** mit **index.html** als Startseite. In einem Hosting-Dienst mit Einstellung für das Ausgabeverzeichnis wählst du **dist**. Die Entwicklungshilfen und Tests bleiben außerhalb des öffentlichen Ordners. Der mitgelieferte Server ist nur für lokale Entwicklung vorgesehen.
 
 ## Was wird übertragen?
 
-Die App speichert Würfelstand und XP lokal im Browser. Ein anderer Host beginnt daher mit eigenem Speicher. Persönliche Fotos, Spielstände, Git-Verlauf, Zugangsdaten und die Bindung an das ursprüngliche Hosting sind im Export nicht enthalten. Die Kindersicherung der Schnelllösung ist eine lokale PIN-Abfrage in **three.js**. Die App verlinkt auf die [Videoanleitung](https://youtu.be/HYyrneUsJ88). Das Video ist nicht Teil des Archivs.
+Die App speichert Würfelstand, XP und Kursfortschritt lokal im Browser. Ein anderer Host beginnt daher mit eigenem Speicher. Persönliche Fotos, Spielstände, Git-Verlauf, Zugangsdaten und die Bindung an das ursprüngliche Hosting sind im Export nicht enthalten. Die Kindersicherung der Schnelllösung ist eine lokale PIN-Abfrage in **three.js**. Die App verlinkt auf die [Videoanleitung](https://youtu.be/HYyrneUsJ88). Das Video ist nicht Teil des Archivs.

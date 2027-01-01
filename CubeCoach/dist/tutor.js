@@ -34,9 +34,9 @@ const Tutor=(()=>{
    if(a[0]+a[2]+a[1]*.806<.00001)return;
    const dest=turn?layer:base,center=add(p,n,.5),marked=opt.mark?.includes(i),mid=i%9===4;
    const bg=square(side,center,.5,turn,t),sticker=square(side,center,.409,turn,t);
-   dest.push(poly(bg,ink,ink,1.05));
+   dest.push(poly(bg,ink,ink,1.05,opt.swipe?'data-i="'+i+'"':""));
    const color=opt.isolate&&!marked&&!mid?"#dce4e4":col(arr[i]);
-   const attrs=opt.pick?'data-pick="'+opt.pick[i]+'" tabindex="0" role="button" aria-label="'+name(arr[i])+', '+labels[side]+', Feld '+(i%9+1)+'"':"";
+   const attrs=opt.pick?'data-pick="'+opt.pick[i]+'" tabindex="0" role="button" aria-label="'+name(arr[i])+', '+labels[side]+', Feld '+(i%9+1)+'"':opt.swipe?'data-i="'+i+'"':"";
    dest.push(poly(sticker,color,color,2.4,attrs));
    if(marked){
     dest.push('<g pointer-events="none">'+poly(sticker,"none","#fff",3.3)+poly(sticker,"none","#172933",1.3));
@@ -140,5 +140,5 @@ const Tutor=(()=>{
  function before(all,index){
   return index<cursor?C.run(knowledge,all.slice(index,cursor).reverse().map(inverse)):C.run(knowledge,all.slice(cursor,index));
  }
- return {frame,rotate,moving,story,lesson,moveView,turnName,side,arrow,locate,purpose,before};
+ return {frame,rotate,moving,project,story,lesson,moveView,turnName,side,arrow,locate,purpose,before};
 })();
