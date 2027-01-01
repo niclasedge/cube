@@ -20,10 +20,14 @@ body[data-iso="flat"] .coach-iso-pair>[data-iso-panel="flat"]{display:flex;flex-
 .case-card.learned{border-color:#8fc5a4;background:#f0f8f1}
 .case-card b{color:var(--accent)}
 .practice-tip{min-height:42px}
-.practice-card{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:4px;padding:8px}
+.practice-card{position:relative;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:4px;padding:8px}
 .practice-look{flex-direction:column;width:58px}
 .practice-cube{flex:1;min-width:0;height:clamp(200px,calc(100dvh - 508px),370px);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .practice-cube svg{display:block;width:100%;height:100%}
+.practice-spin{position:absolute;left:6px;top:6px;width:66px;padding:2px 0 4px;border:0;border-radius:12px;background:#e9f3ec;color:var(--accent);font:inherit;font-size:12px;line-height:1.2;font-weight:750;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.practice-spin[hidden]{display:none}
+.practice-spin span{display:block;pointer-events:none}
+.practice-spin svg{display:block;width:52px;height:52px;margin:auto}
 .practice-seq{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:29px}
 .practice-seq span{min-width:29px;padding:3px 5px;border:1px solid #d8e3da;border-radius:7px;background:#fff;font-size:14px;font-weight:750;text-align:center}
 .practice-seq .past{background:#e1f1e4;color:var(--accent);border-color:transparent}

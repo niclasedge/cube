@@ -2,7 +2,7 @@ const fs=require("fs"),vm=require("vm"),assert=require("node:assert/strict");
 const el=()=>({style:{},classList:{toggle(){}},addEventListener(){},setAttribute(){},removeAttribute(){},querySelectorAll(){return []}});
 const ctx=vm.createContext({document:{getElementById:el},setTimeout(){},clearTimeout(){},assert,console});
 ctx.self=ctx;ctx.window=ctx;
-for(const f of ["solver","partial","proof","vision","three","tutor","flat","course"])vm.runInContext(fs.readFileSync("dist/"+f+".js","utf8"),ctx,{filename:f});
+for(const f of ["solver","partial","proof","vision","three","tutor","flat","spin","course"])vm.runInContext(fs.readFileSync("dist/"+f+".js","utf8"),ctx,{filename:f});
 vm.runInContext(`
 const S=C.stickers,items=Course.list.flatMap(Course.cases),turns=[0,1,2,3];
 assert.equal(items.length,16);assert.equal(new Set(items.map(c=>c.id)).size,16);
@@ -90,4 +90,32 @@ for(const [project,shown] of [[Tutor.project,S.map((s,i)=>i).filter(i=>visibleFa
  }
  assert.ok(checked>=48);console.log(checked+" swipes passed");
 }
+
+// Whole-cube views: 24 in all, and a move looks the same from each of them.
+const views=new Map([[Spin.home.join(),Spin.home]]);
+for(const v of views.values())for(const axis of "URF"){const w=Spin.rotate(v,axis,1);views.set(w.join(),w)}
+assert.equal(views.size,24);
+const mixed=C.run(C.solved.map((x,i)=>i),["R","U","F'","L2","D"]);
+for(const v of views.values())for(const m of C.allMoves){
+ const local=Spin.toView(m,v);
+ assert.equal(Spin.toCube(local,v),m);
+ assert.deepEqual(Spin.colors(C.apply(mixed,m),v),C.apply(Spin.colors(mixed,v),local));
+}
+for(const axis of "URF"){
+ assert.ok(Spin.isHome(Spin.rotate(Spin.rotate(Spin.home,axis,3),axis,1)));
+ assert.deepEqual(Spin.rotate(Spin.home,axis,-1),Spin.rotate(Spin.home,axis,3));
+}
+// Half a spin keeps yellow up and shows the two hidden sides.
+assert.deepEqual([0,1,2].map(f=>S[Spin.rotate(Spin.home,"U",2)[f*9+4]].f),[0,4,5]);
+// The side under the finger follows it; short drags spring back.
+for(const [f,dx,dy] of [[1,9,1],[2,-9,1],[2,1,9],[2,1,-9],[1,1,9],[1,1,-9]]){
+ const {axis,way}=Spin.drag(dx,dy,f===2),c=S[f*9+4].n.map(x=>x*1.5),a=Tutor.project(c),b=Tutor.project(Tutor.rotate(c,axis,(dx*way[0]+dy*way[1])/90));
+ assert.ok((b[0]-a[0])*dx+(b[1]-a[1])*dy>0,f+" "+dx+" "+dy);
+}
+assert.deepEqual([.2,-.2,.4,-.4,1.4,1.6,-2.2].map(t=>Spin.snap(t)+0),[0,0,1,-1,1,2,-2]);
+for(const axis of "URF")for(const t of [-.7,0,.3,1.5]){
+ const svg=Tutor.frame(C.solved,axis,t,{whole:true});assert.doesNotMatch(svg,/NaN|undefined/);
+ assert.ok([27*2,18*2].includes((svg.match(/<polygon/g)||[]).length));
+}
+console.log("24 cube views passed");
 `,ctx);

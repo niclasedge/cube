@@ -23,6 +23,7 @@ Die Dateien in **dist** sind die direkt bearbeitbaren Quelldateien. Es gibt kein
 | tutor.js | 3D-Projektion, Abbildungen der Steine, Erklärungen und Bewegungen |
 | three.js | Würfelstand, Farbeingabe, Lernablauf, lokale Speicherung und Punkte |
 | flat.js | Flache Ansicht: eine Seite von vorne, Nachbarseiten als Streifen |
+| spin.js | Ganzen Würfel drehen: Ansichten, Einrasten, Umrechnung der Züge |
 | course.js | Kurse: Fälle, Zugfolgen, Zielprüfung und Zuordnung von Wischen zu Zügen |
 | practice.js | Kursübersicht und Üben am drehbaren Würfel |
 | vision.js | Erkennung der Eckpunkte und Stickerfarben |

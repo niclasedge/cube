@@ -24,13 +24,13 @@ const Tutor=(()=>{
  function frame(arr,m=null,t=0,opt={}){
   const f=m?C.FACE.indexOf(m[0]):-1,base=[],layer=[],ink="#172933";
   const poly=(q,fill,line,width,attrs="")=>'<polygon points="'+points(q)+'" fill="'+fill+'" stroke="'+line+'" stroke-width="'+width+'" stroke-linejoin="round" '+attrs+'/>';
-  if(m){
+  if(m&&!opt.whole){
    // Both surfaces lie on the same axial plane, even mid-turn.
    const cap=visibleFaces.includes(f)?base:layer;
    cap.push(poly(square(f,normals[f].map(a=>a*.5),1.5,cap===layer?m:null,t),"#233944",ink,1));
   }
   S.forEach(({p,n,f:side},i)=>{
-   const turn=moving(p,m)?m:null,a=rotate(n,turn,t);
+   const turn=opt.whole||moving(p,m)?m:null,a=rotate(n,turn,t);
    if(a[0]+a[2]+a[1]*.806<.00001)return;
    const dest=turn?layer:base,center=add(p,n,.5),marked=opt.mark?.includes(i),mid=i%9===4;
    const bg=square(side,center,.5,turn,t),sticker=square(side,center,.409,turn,t);
@@ -49,7 +49,7 @@ const Tutor=(()=>{
    }
   });
   const panels=visibleFaces.includes(f)?base.concat(layer):layer.concat(base);
-  if(m&&t===0&&visibleFaces.includes(f)){
+  if(m&&!opt.whole&&t===0&&visibleFaces.includes(f)){
    const rim=square(f,normals[f].map(x=>x*1.5),1.49);
    panels.push(poly(rim,"none","#ffe39c",3.1),faceArrow(rim,m));
   }

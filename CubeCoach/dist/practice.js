@@ -3,7 +3,8 @@
 (()=>{
  const by=id=>document.getElementById(id),KEY="cube-coach-courses-v1";
  const WORDS={R:"rechte Seite",L:"linke Seite",U:"obere Schicht",D:"untere Schicht",F:"vordere Seite",B:"hintere Seite"};
- const spoken=m=>WORDS[m[0]]+" "+(m.endsWith("2")?"halb drehen":m.endsWith("'")?"gegen den Uhrzeigersinn":"im Uhrzeigersinn");
+ // "Right" and "front" only fit the starting position; otherwise name the centre.
+ const spoken=m=>(Spin.isHome(view)?WORDS[m[0]]:name(DEMO[C.FACE.indexOf(m[0])]))+" "+(m.endsWith("2")?"halb drehen":m.endsWith("'")?"gegen den Uhrzeigersinn":"im Uhrzeigersinn");
  const colors=s=>s.map(v=>DEMO[v]),scrollHome=()=>{document.querySelector("main").scrollTop=0};
  const done=new Map(Course.list.map(c=>[c.id,new Set()]));
  try{
@@ -16,6 +17,8 @@
  const select=c=>{course=c;items=Course.cases(c);learned=done.get(c.id)};
  select(openCourse()||Course.list[0]);
  let item=null,turned=0,mixed=false,kind="guided",look="3d",state=null,list=[],pos=0,half=null,trail=[],finished=false,raf=0;
+ // view: how the cube is held. spin: how far it is turned away from that right now.
+ let view=Spin.home,spin=null;
 
  function card(c){
   const s=Course.start(c);
@@ -36,7 +39,7 @@
   (by("courseGroups").querySelector('[data-case="'+last?.id+'"]')||by("courseTitle")).focus({preventScroll:true});
  }
  function open(next,mix=false){
-  item=next;mixed=mix;turned=mix?Math.floor(Math.random()*4):0;kind=mix?"solo":"guided";
+  item=next;view=Spin.home;mixed=mix;turned=mix?Math.floor(Math.random()*4):0;kind=mix?"solo":"guided";
   by("courseHome").hidden=true;by("practice").hidden=false;window.mobileTitleRow();reset();scrollHome();
   by("practiceTitle").focus({preventScroll:true});
  }
@@ -60,8 +63,11 @@
  }
  function drawCube(arr=colors(state),m=expected(),t=0){
   const label="Würfel zum Drehen, Fall "+(mixed&&kind==="solo"&&!finished?"unbekannt":item.name);
-  by("practiceCube").innerHTML=look==="flat"?Flat.draw(arr,0,{swipe:true,move:m,label}):
-   Tutor.frame(arr,m,t,{swipe:true,label}).replace("</svg>",(m&&!t?hiddenArrow(m):"")+"</svg>");
+  if(look==="flat"){by("practiceCube").innerHTML=Flat.draw(arr,0,{swipe:true,move:m,label});return}
+  const seen=Spin.colors(arr,view),local=m?Spin.toView(m,view):null,small={label:""};
+  by("practiceCube").innerHTML=spin?Tutor.frame(seen,spin.axis,spin.t,{whole:true,label}):
+   Tutor.frame(seen,local,t,{swipe:true,label}).replace("</svg>",(m&&!t?hiddenArrow(local):"")+"</svg>");
+  by("spinCube").innerHTML=spin?Tutor.frame(seen,spin.axis,spin.t,{...small,whole:true}):Tutor.frame(seen,t?local:null,t,small);
  }
  function render(){
   const focused=document.activeElement;
@@ -73,14 +79,17 @@
   document.querySelectorAll("[data-practice-view]").forEach(b=>{const on=b.dataset.practiceView===look;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on)});
   by("practiceSeq").innerHTML=kind==="guided"?list.map((m,i)=>'<span class="'+(i<pos?"past":i===pos&&!finished?"now":"")+'">'+notation(m)+'</span>').join(""):'<em>'+trail.length+(trail.length===1?" Zug":" Züge")+'</em>';
   const next=expected(),hot=next&&(next.endsWith("2")?[next[0],next[0]+"'"]:[next]);
-  by("practicePad").querySelectorAll("button").forEach(b=>{b.classList.toggle("next",!!hot?.includes(b.dataset.turn));b.disabled=finished});
+  by("practicePad").querySelectorAll("button").forEach(b=>{b.classList.toggle("next",!!hot?.includes(b.dataset.turn));b.disabled=finished;b.setAttribute("aria-label",notation(b.dataset.turn)+", "+spoken(b.dataset.turn))});
+  const start=Spin.isHome(view);
+  by("practiceSpin").hidden=look==="flat";by("spinText").textContent=start?"Drehen":"↺ Vorne";
+  by("practiceSpin").setAttribute("aria-label",(start?"Würfel von hinten ansehen":"Würfel wieder von vorne ansehen")+". Ziehen oder Pfeiltasten drehen den ganzen Würfel.");
   by("practiceUndo").disabled=!trail.length;by("practiceReset").disabled=!trail.length;
   by("practiceMain").textContent=!finished?(kind==="guided"?"Zug zeigen ▶":mixed?"Lösung zeigen":"Anleitung"):kind==="guided"&&!mixed?"Jetzt ohne Hilfe":"Nächster Fall";
   // A button that just became unavailable must not swallow the keyboard focus.
   if(focused?.disabled)by("practiceMain").focus({preventScroll:true});
   drawCube();
  }
- function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
+ function stop(){if(raf){cancelAnimationFrame(raf);spin=null}raf=0}
  // State changes at once; only the picture catches up. A new turn may interrupt it.
  function animate(before,m){
   stop();
@@ -123,7 +132,7 @@
  };by("courseMixed").onclick=shuffle;
  document.querySelectorAll("[data-practice-mode]").forEach(b=>b.onclick=()=>choose(b.dataset.practiceMode));
  document.querySelectorAll("[data-practice-view]").forEach(b=>b.onclick=()=>{look=b.dataset.practiceView;stop();render()});
- by("practicePad").innerHTML=["","'"].map(s=>[..."RUFLDB"].map(f=>'<button type="button" data-turn="'+f+s+'" aria-label="'+notation(f+s)+", "+spoken(f+s)+'"><i style="background:'+col(DEMO[C.FACE.indexOf(f)])+'"></i>'+notation(f+s)+'</button>').join("")).join("");
+ by("practicePad").innerHTML=["","'"].map(s=>[..."RUFLDB"].map(f=>'<button type="button" data-turn="'+f+s+'"><i style="background:'+col(DEMO[C.FACE.indexOf(f)])+'"></i>'+notation(f+s)+'</button>').join("")).join("");
  by("practicePad").querySelectorAll("button").forEach(b=>b.onclick=()=>turn(b.dataset.turn));
 
  // Swipes: the container keeps the pointer, because every frame replaces the SVG.
@@ -136,11 +145,45 @@
  box.addEventListener("pointermove",e=>{
   if(!grip||e.pointerId!==grip.id)return;
   const dx=e.clientX-grip.x,dy=e.clientY-grip.y;if(Math.hypot(dx,dy)<22)return;
-  const m=look==="flat"?Course.swipe(grip.i,dx,dy,Flat.project):Course.swipe(grip.i,dx,dy,Tutor.project);
+  const m=Course.swipe(grip.i,dx,dy,look==="flat"?Flat.project:Tutor.project);
   grip=null;
-  if(m)turn(m);else say("Wische am Rand einer Seite entlang, in Richtung der Schicht.");
+  if(m)turn(look==="flat"?m:Spin.toCube(m,view));else say("Wische am Rand einer Seite entlang, in Richtung der Schicht.");
  });
  box.addEventListener("lostpointercapture",()=>{grip=null});
+ // The small cube turns the whole cube. The new view counts at once; the
+ // picture then rolls from the angle where the finger let go into place.
+ const knob=by("practiceSpin"),QUARTER=56;let hold=null,dragged=false;
+ function settle(axis,quarters,angle=0){
+  stop();view=Spin.rotate(view,axis,quarters);spin=null;
+  const rest=angle-quarters;
+  if(rest&&!matchMedia("(prefers-reduced-motion: reduce)").matches)spin={axis,t:rest};
+  render();if(kind==="guided"&&!finished)say();
+  if(!spin)return;
+  const time=140+110*Math.abs(rest);let from;
+  const tick=now=>{from??=now;const k=Math.min(1,(now-from)/time);spin=k<1?{axis,t:rest*(1-k)**2}:null;raf=k<1?requestAnimationFrame(tick):0;drawCube()};
+  raf=requestAnimationFrame(tick);
+ }
+ knob.addEventListener("pointerdown",e=>{
+  if(e.button!==0||hold)return;
+  const r=knob.getBoundingClientRect();stop();drawCube();dragged=false;
+  hold={id:e.pointerId,x:e.clientX,y:e.clientY,left:e.clientX<r.left+r.width/2,way:null,t:0};knob.setPointerCapture(e.pointerId);
+ });
+ knob.addEventListener("pointermove",e=>{
+  if(!hold||e.pointerId!==hold.id)return;
+  const dx=e.clientX-hold.x,dy=e.clientY-hold.y;
+  if(!hold.way){if(Math.hypot(dx,dy)<7)return;Object.assign(hold,Spin.drag(dx,dy,hold.left));dragged=true}
+  hold.t=(dx*hold.way[0]+dy*hold.way[1])/QUARTER;spin={axis:hold.axis,t:hold.t};drawCube();
+ });
+ knob.addEventListener("lostpointercapture",()=>{const h=hold;hold=null;if(h?.way&&item)settle(h.axis,Spin.snap(h.t),h.t)});
+ // A tap looks at the back, or returns to the starting position.
+ knob.onclick=e=>{
+  if(dragged&&e.detail)return;
+  if(Spin.isHome(view))settle("U",2);else{stop();view=Spin.home;spin=null;render();if(kind==="guided"&&!finished)say()}
+ };
+ knob.addEventListener("keydown",e=>{
+  const [axis,quarters]={ArrowLeft:["U",1],ArrowRight:["U",-1],ArrowUp:["R",1],ArrowDown:["R",-1]}[e.key]||[];
+  if(axis){e.preventDefault();settle(axis,quarters)}
+ });
  // Letter keys work while the focus is inside the practice area.
  by("practice").addEventListener("keydown",e=>{
   const f=e.key.toUpperCase();
