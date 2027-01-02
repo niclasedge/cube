@@ -129,6 +129,31 @@
   if(row&&badge.parentNode!==row)row.append(badge);
  }
  window.mobileTitleRow=placeXP;
+ // The small cube turns the lesson cube to any side, on top of the tab's view.
+ let look=Spin.home;
+ const seen=v=>{if(Spin.isHome(look))return v;const map=Spin.colors(v.map,look);return P.maps.find(r=>Spin.same(r.map,map))};
+ window.mobileLook=seen;
+ function shownView(){
+  const m=lessonTab==="turn"&&groupMoves()[playHead];
+  return seen(isoTab==="direct"&&m?Tutor.moveView(m):isoTab==="rear"?backView(view):view);
+ }
+ function drawKnob(){
+  const home=Spin.isHome(look);
+  by("lessonSpinCube").innerHTML=Tutor.frame(viewState(C.run(knowledge,lessonTab==="turn"?groupMoves().slice(0,playHead+(afterTurn?1:0)):[]),shownView()),null,0,{still:true});
+  by("lessonSpinText").textContent=home?"Drehen":"↺ Zurück";
+  by("lessonSpin").setAttribute("aria-label",(home?"Würfel von der anderen Seite ansehen":"Zurück zur ersten Ansicht")+". Ziehen oder Pfeiltasten drehen den ganzen Würfel.");
+ }
+ const knob=Knob(by("lessonSpin"),{
+  start(){if(playing||raf){stopPlayback();renderCoach()}},
+  live(axis,t){
+   if(!axis){renderCoach();return}
+   const arr=viewState(C.run(knowledge,lessonTab==="turn"?groupMoves().slice(0,playHead+(afterTurn?1:0)):[]),shownView());
+   by(isoTab==="direct"?"moveGraphic":isoTab==="rear"?"rearCube":"cube").innerHTML=Tutor.frame(arr,axis,t,{whole:true,still:lessonTab!=="turn"});
+   by("lessonSpinCube").innerHTML=Tutor.frame(arr,axis,t,{whole:true,still:true});
+  },
+  land(axis,quarters){look=Spin.rotate(look,axis,quarters)},
+  tap(settle){if(Spin.isHome(look))settle("U",2);else{look=Spin.home;renderCoach()}}
+ });
  function sync(){
   const capturing=!capture.hidden, hasCoach=!coach.hidden;
   by("profile").hidden=screen!=="profile";by("cubeHub").hidden=screen!=="cube"||capturing;
@@ -144,7 +169,8 @@
   document.querySelectorAll("[data-iso-tab]").forEach(b=>{const on=b.dataset.isoTab===isoTab;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);b.hidden=lessonTab!=="turn"&&b.dataset.isoTab==="direct"});
   by("headerXPValue").textContent=by("xpTotal").textContent;
   document.querySelectorAll("[data-flat-face]").forEach(b=>{const on=+b.dataset.flatFace===Flat.face;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on)});
-  if(view&&centers&&!coach.hidden&&!turn.hidden)by("poseColors").innerHTML=isoTab==="flat"?flatPose():poseHtml(isoTab==="direct"&&groupMoves()[playHead]?Tutor.moveView(groupMoves()[playHead]):isoTab==="rear"?backView(view):view);
+  if(view&&centers&&!coach.hidden&&!turn.hidden)by("poseColors").innerHTML=isoTab==="flat"?flatPose():poseHtml(shownView());
+  if(view&&centers&&!coach.hidden&&!turn.hidden)drawKnob();
   by("hubCube").innerHTML=(!by("finished").hidden?by("solvedCube"):!by("scanRequest").hidden?by("nextCube"):by("cube")).innerHTML||by("hero").innerHTML;
   by("hubEdit").disabled=by("editColors").hidden;by("hubPhoto").disabled=by("checkPhoto").hidden;
   const review=!!proofSession&&!!proofDraft&&captureTab==="front";
@@ -201,7 +227,7 @@
  function snapshot(){
   const list=groupMoves(),i=playHead,m=list[i],state=C.run(knowledge,list.slice(0,i));
   const auto=m?Tutor.moveView(m):view;
-  const v=isoTab==="direct"?auto:isoTab==="rear"?backView(view):view;
+  const v=isoTab==="flat"?view:seen(isoTab==="direct"?auto:isoTab==="rear"?backView(view):view);
   const target=Tutor.locate(analysis.task,list,i).map(j=>v.map.indexOf(j));
   const local=m?displayMove(m,v):null,arr=viewState(state,v);
   if(isoTab==="flat"){
@@ -231,9 +257,9 @@
   by("moveNotation").style.background=m?col(centers[C.FACE.indexOf(m[0])]):"#def3e3";
   by("moveNotation").style.color=m&&[2,5].includes(centers[C.FACE.indexOf(m[0])])?"white":"#132a25";
   const hidden=m&&(onFlat?Flat.hides(Flat.face,local):!visibleFaces.includes(C.FACE.indexOf(local[0])));
-  const rear=v!==view;
+  const rear=v===backView(view);
   by("moveTitle").textContent=m?(onFlat?Flat.side(Flat.face,local):Tutor.side(m,v))+" · "+Tutor.turnName(m)+" "+(m.endsWith("2")?"halb drehen":m.endsWith("'")?"gegen den Uhrzeigersinn":"im Uhrzeigersinn"):"Vergleiche mit deinem Würfel";
-  by("moveText").textContent=!m?(analysis.task?by("lessonGoal").textContent:"Der Block ist fertig."):hidden?"Die Drehseite ist verdeckt. Tippe auf „3D-Zug“.":(rear?"Blick von hinten. ":"")+Tutor.purpose(analysis.task,flat[cursor].stage,list,i);
+  by("moveText").textContent=!m?(analysis.task?by("lessonGoal").textContent:"Der Block ist fertig."):hidden?(Spin.isHome(look)?"Die Drehseite ist verdeckt. Tippe auf „3D-Zug“.":"Die Drehseite ist verdeckt. Drehe den kleinen Würfel."):(rear?"Blick von hinten. ":"")+Tutor.purpose(analysis.task,flat[cursor].stage,list,i);
   s.frame(afterTurn?1:0);turnCaption(s,afterTurn);
  }
  window.playTutorMove=(done=()=>{})=>{
@@ -244,7 +270,7 @@
  };
  function single(index){
   if(worker||proofSession||!flat[cursor])return;
-  isoTab=lessonTab==="turn"&&isoTab==="flat"?"flat":"direct";lessonTab="turn";
+  look=Spin.home;isoTab=lessonTab==="turn"&&isoTab==="flat"?"flat":"direct";lessonTab="turn";
   setHead(index);scrollHome();
   if(playHead<groupMoves().length)window.playTutorMove();
  }
@@ -252,7 +278,7 @@
   if(!flat[cursor])return;
   if(mode==="fast"&&(next==="task"||next==="goal"))next="turn";
   if(next==="turn"){single(playHead===groupMoves().length?0:playHead);return}
-  stopPlayback();lessonTab=next;
+  stopPlayback();look=Spin.home;lessonTab=next;
   if(next==="task"){isoTab=taskView();playHead=0}
   if(next==="sequence")page=Math.floor(((scope==="task"?0:cursor)+Math.min(playHead,groupMoves().length-1))/9);
   renderCoach();scrollHome();
@@ -292,7 +318,7 @@
  window.mobileProofReturn=()=>{screen="lesson";lessonTab="task";isoTab=taskView();sync();scrollHome()};
  window.mobileCoach=()=>{
   if(analysis!==lastTask){
-   lastTask=analysis;lessonTab=mode==="fast"?"turn":"task";isoTab=mode==="fast"?"direct":taskView();
+   lastTask=analysis;look=Spin.home;lessonTab=mode==="fast"?"turn":"task";isoTab=mode==="fast"?"direct":taskView();
    scope="task";page=0;screen="lesson";scrollHome();
   }
   if(!coach.hidden&&!turn.hidden){
@@ -308,7 +334,7 @@
  document.querySelectorAll("[data-capture-tab]").forEach(b=>b.onclick=()=>capTab(b.dataset.captureTab));
  document.querySelectorAll("[data-lesson-tab]").forEach(b=>b.onclick=()=>lessonView(b.dataset.lessonTab));
  document.querySelectorAll("[data-iso-tab]").forEach(b=>b.onclick=()=>{
-  isoTab=b.dataset.isoTab;sync();
+  look=Spin.home;isoTab=b.dataset.isoTab;sync();
   if(lessonTab==="turn"){stopPlayback();renderCoach();window.playTutorMove()}
  });
  document.querySelectorAll("[data-flat-face]").forEach(b=>b.onclick=()=>{

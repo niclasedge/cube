@@ -5,6 +5,8 @@ main{padding-top:calc(7px + env(safe-area-inset-top,0px))}
 .header-xp{flex:none;gap:3px;min-height:32px;padding:4px 8px;white-space:nowrap}
 /* Flat view, course list and practice page. */
 .tabbar{grid-template-columns:repeat(4,1fr)}
+.coach-iso-pair{position:relative}
+body[data-iso="flat"] #lessonSpin{display:none}
 body[data-iso="flat"] .coach-iso-pair>[data-iso-panel="flat"]{display:flex;flex-direction:column;gap:5px}
 .flat-faces{align-self:center;width:min(100%,240px)}
 .course-home,.practice{display:flex;flex-direction:column;gap:10px}
@@ -13,6 +15,22 @@ body[data-iso="flat"] .coach-iso-pair>[data-iso-panel="flat"]{display:flex;flex-
 .course-head h2{flex:1;min-width:0;margin:0;font-size:21px;line-height:1.2;outline:0}
 .course-intro,.practice-tip{margin:0;font-size:15px;line-height:1.4;color:#3d5650}
 .course-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.course-why{padding:10px 12px;border-radius:14px;background:#eaf4ea}
+.course-why[hidden]{display:none}
+.course-why h3{margin:0 0 3px;font-size:15px}
+.course-why p{margin:0;font-size:15px;line-height:1.4}
+.course-why a{display:inline-flex;align-items:center;min-height:34px;font-size:14px;font-weight:700;color:var(--accent)}
+.course-why a[hidden]{display:none}
+#listRows h3{margin:10px 0 7px;font-size:15px}
+#listRows ol{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.level-row{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;width:100%;padding:7px 12px 7px 8px;border:1px solid #dfe8df;border-radius:14px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.level-row svg{display:block;width:52px;height:52px}
+.level-row small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.level-row strong{display:block;font-size:16px;line-height:1.25}
+.level-row em{font-style:normal;font-size:14px;font-weight:750;color:var(--muted);white-space:nowrap}
+.level-row.next{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.level-row.learned{border-color:#8fc5a4;background:#f0f8f1}.level-row.learned em{color:var(--accent)}
+.level-row:focus-visible,.spin-knob:focus-visible{outline:3px solid #2c70dd;outline-offset:2px}
 #courseGroups h3{margin:8px 0 7px;font-size:15px}
 .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .case-card{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:8px 4px 9px;border:1px solid #dfe8df;border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
@@ -24,11 +42,12 @@ body[data-iso="flat"] .coach-iso-pair>[data-iso-panel="flat"]{display:flex;flex-
 .practice-look{flex-direction:column;width:58px}
 .practice-cube{flex:1;min-width:0;height:clamp(200px,calc(100dvh - 508px),370px);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .practice-cube svg{display:block;width:100%;height:100%}
-.practice-spin{position:absolute;left:6px;top:6px;width:66px;padding:2px 0 4px;border:0;border-radius:12px;background:#e9f3ec;color:var(--accent);font:inherit;font-size:12px;line-height:1.2;font-weight:750;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.practice-spin[hidden]{display:none}
-.practice-spin span{display:block;pointer-events:none}
-.practice-spin svg{display:block;width:52px;height:52px;margin:auto}
+.spin-knob{position:absolute;left:6px;top:6px;z-index:1;width:58px;padding:1px 0 3px;border:0;border-radius:12px;background:#e9f3ec;color:var(--accent);font:inherit;font-size:11.5px;line-height:1.2;font-weight:750;white-space:nowrap;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.spin-knob[hidden]{display:none}
+.spin-knob span{display:block;pointer-events:none}
+.spin-knob svg{display:block;width:44px;height:44px;margin:auto}
 .practice-seq{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:29px}
+.practice-seq b{align-self:center;margin-right:4px;font-size:14px;font-weight:750}
 .practice-seq span{min-width:29px;padding:3px 5px;border:1px solid #d8e3da;border-radius:7px;background:#fff;font-size:14px;font-weight:750;text-align:center}
 .practice-seq .past{background:#e1f1e4;color:var(--accent);border-color:transparent}
 .practice-seq .now{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -41,6 +60,10 @@ body[data-iso="flat"] .coach-iso-pair>[data-iso-panel="flat"]{display:flex;flex-
 .practice-pad .next{border-color:var(--accent);background:#e4f3e8;box-shadow:inset 0 0 0 1px var(--accent)}
 .practice-pad button:disabled{opacity:.45;cursor:default}
 .practice-footer{display:grid;grid-template-columns:1fr 1fr 2fr;gap:7px}
-.practice-footer .btn{margin:0;min-height:44px;font-size:14px}
-@media(max-height:700px){.practice{gap:6px}.practice-tip{min-height:0;font-size:14px;line-height:1.35}.practice-pad button,.practice-footer .btn{min-height:40px}.practice-look button{min-height:30px}}
+.practice-footer.has-play{grid-template-columns:1fr .8fr 1.25fr 1.25fr}
+.practice-footer .btn[hidden]{display:none}
+.practice-footer .btn{padding-left:4px;padding-right:4px;white-space:nowrap;margin:0;min-height:44px;font-size:14px}
+@media(max-height:700px){.practice{gap:6px}.practice-tip{min-height:0;font-size:14px;line-height:1.35}.practice-pad button,.practice-footer.has-play{grid-template-columns:1fr .8fr 1.25fr 1.25fr}
+.practice-footer .btn[hidden]{display:none}
+.practice-footer .btn{padding-left:4px;padding-right:4px;white-space:nowrap;min-height:40px}.practice-look button{min-height:30px}}
 .case-card:focus-visible,.practice button:focus-visible{outline:3px solid #2c70dd;outline-offset:2px}

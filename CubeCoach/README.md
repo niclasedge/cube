@@ -24,7 +24,9 @@ Die Dateien in **dist** sind die direkt bearbeitbaren Quelldateien. Es gibt kein
 | three.js | Würfelstand, Farbeingabe, Lernablauf, lokale Speicherung und Punkte |
 | flat.js | Flache Ansicht: eine Seite von vorne, Nachbarseiten als Streifen |
 | spin.js | Ganzen Würfel drehen: Ansichten, Einrasten, Umrechnung der Züge |
-| course.js | Kurse: Fälle, Zugfolgen, Zielprüfung und Zuordnung von Wischen zu Zügen |
+| knob.js | Kleiner Würfel zum Drehen: Ziehen, Tippen, Pfeiltasten und Einrasten |
+| levels.js | Die neun Level der Anleitung: Fälle, Haltungen, Erklärungen und die Lösung mit den Griffen aus dem Video |
+| course.js | Zusatzkurse: Fälle, Zugfolgen, Zielprüfung und Zuordnung von Wischen zu Zügen |
 | practice.js | Kursübersicht und Üben am drehbaren Würfel |
 | vision.js | Erkennung der Eckpunkte und Stickerfarben |
 | solver.js, partial.js | Drehungen, Lernphasen und Planung bei unvollständigen Würfeldaten |
@@ -36,7 +38,7 @@ Die Dateien in **dist** sind die direkt bearbeitbaren Quelldateien. Es gibt kein
 
 ## Testen und veröffentlichen
 
-Mit `npm test` im Projektordner laufen die sechs enthaltenen Testskripte. Ein einzelner Test lässt sich beispielsweise mit `node tests/tutor.cjs` starten.
+Mit `npm test` im Projektordner laufen die sieben enthaltenen Testskripte. Ein einzelner Test lässt sich beispielsweise mit `node tests/tutor.cjs` starten.
 
 Für Webhosting veröffentlichst du den Inhalt von **dist** mit **index.html** als Startseite. In einem Hosting-Dienst mit Einstellung für das Ausgabeverzeichnis wählst du **dist**. Die Entwicklungshilfen und Tests bleiben außerhalb des öffentlichen Ordners. Der mitgelieferte Server ist nur für lokale Entwicklung vorgesehen.
 

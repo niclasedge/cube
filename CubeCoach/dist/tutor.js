@@ -35,7 +35,7 @@ const Tutor=(()=>{
    const dest=turn?layer:base,center=add(p,n,.5),marked=opt.mark?.includes(i),mid=i%9===4;
    const bg=square(side,center,.5,turn,t),sticker=square(side,center,.409,turn,t);
    dest.push(poly(bg,ink,ink,1.05,opt.swipe?'data-i="'+i+'"':""));
-   const color=opt.isolate&&!marked&&!mid?"#dce4e4":col(arr[i]);
+   const color=opt.show&&!opt.show(i)?"#8d989b":opt.isolate&&!marked&&!mid?"#dce4e4":col(arr[i]);
    const attrs=opt.pick?'data-pick="'+opt.pick[i]+'" tabindex="0" role="button" aria-label="'+name(arr[i])+', '+labels[side]+', Feld '+(i%9+1)+'"':opt.swipe?'data-i="'+i+'"':"";
    dest.push(poly(sticker,color,color,2.4,attrs));
    if(marked){

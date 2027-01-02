@@ -36,10 +36,11 @@ const Course=(()=>{
  const split=s=>s.split(" "),back=m=>m.endsWith("2")?m:m.endsWith("'")?m[0]:m+"'";
  const cases=course=>course.groups.flatMap(g=>g.cases.map(c=>({...c,goal:g.goal,done:g.done})));
  // turned: quarter turns of the top layer before the learner sees the case.
- function start(item,turned=0){
-  const s=C.run(C.solved,split(item.seq).reverse().map(back));
+ function ids(item,turned=0){
+  const s=C.run(S.map((s,i)=>i),split(item.seq).reverse().map(back));
   return turned?C.apply(s,DIRS[turned]):s;
  }
+ const start=(item,turned)=>ids(item,turned).map(v=>C.solved[v]);
  const moves=(item,turned=0)=>[...(turned?[back(DIRS[turned])]:[]),...split(item.seq)];
  const below=S.map((s,i)=>i).filter(i=>S[i].p[1]<1);
  const top=size=>C.cubies.filter(g=>g.length===size&&g.every(i=>S[i].p[1]===1)).flat();
@@ -79,5 +80,5 @@ const Course=(()=>{
   }
   return best;
  }
- return {list,cases,start,moves,solved,almost,swaps,shown,enter,swipe,back};
+ return {list,cases,ids,start,moves,solved,almost,swaps,shown,enter,swipe,back};
 })();

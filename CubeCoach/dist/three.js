@@ -576,10 +576,11 @@ function renderCoach(){
  const moves=groupMoves(),len=moves.length,ended=playHead>=len,task=analysis.task;
  const arr=viewState(knowledge),rear=backView(view);
  const pick=task?.current!=null&&playHead===0&&!quizFound&&!playing;
- for(const [id,v] of [["cube",view],["rearCube",rear]]){
+ const turned=v=>window.mobileLook?.(v)??v;
+ for(const [id,v] of [["cube",turned(view)],["rearCube",turned(rear)]]){
   const marks=hintShown||quizFound?localPiece(task?.current,v):[];
   $(id).innerHTML=Tutor.frame(viewState(knowledge,v),null,0,{mark:marks,pick:pick?v.map:null,still:true});
-  if(v===view)$("flatCube").innerHTML=Flat.draw(arr,Flat.face,{mark:marks,pick:pick?v.map:null});
+  if(id==="cube")$("flatCube").innerHTML=Flat.draw(arr,Flat.face,{mark:hintShown||quizFound?localPiece(task?.current,view):[],pick:pick?v.map:null});
  }
  if(pick)for(let el of [$("cube"),$("rearCube"),$("flatCube")])el.querySelectorAll("[data-pick]").forEach(poly=>{let fn=()=>{if(C.pieceId[+poly.dataset.pick]===C.pieceId[task.current]){quizFound=true}else{quizWrong=true}renderCoach()};poly.onclick=fn;poly.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fn()}}});
  $("poseTitle").textContent=name(arr[4])+" oben, "+name(arr[22])+" links";$("poseColors").innerHTML=poseHtml(view);$("preview").textContent=ended?"Start":"Ziel";$("preview").setAttribute("aria-label",ended?"Startansicht anzeigen":"Zielansicht anzeigen");
